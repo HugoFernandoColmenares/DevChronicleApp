@@ -16,7 +16,7 @@ El ID del proyecto en Firebase es `devchronicle-hugo`, y los emuladores locales 
 
 ![Archivo de artículos](docs/screenshots/articles-desktop.png)
 
-- **`/post/:slug` (Lector):** Formatea los artículos con un ancho de lectura cómodo cercano a los 70 caracteres, carga el resaltado de sintaxis de forma diferida (*lazy loading*) e incluye botón de copiado rápido en cada bloque de código.
+- **`/post/:slug` (Lector):** Formatea los artículos con un ancho de lectura cómodo cercano a los 70 caracteres, carga el resaltado de sintaxis de forma diferida (_lazy loading_) e incluye botón de copiado rápido en cada bloque de código.
 
 ![Vista de lectura de artículo](docs/screenshots/article-desktop.png)
 
@@ -71,9 +71,9 @@ npm start
 
 ```
 
-* **URL de la aplicación:** `http://127.0.0.1:4200/`
-* **Interfaz de emuladores:** `http://127.0.0.1:4000/`
-* **Usuario administrador de prueba:** `admin@devchronicle.test` (tras ejecutar `npm run seed:admin`)
+- **URL de la aplicación:** `http://127.0.0.1:4200/`
+- **Interfaz de emuladores:** `http://127.0.0.1:4000/`
+- **Usuario administrador de prueba:** `admin@devchronicle.test` (tras ejecutar `npm run seed:admin`)
 
 Para regenerar las capturas de documentación visual usando el flujo local y la cuenta ficticia del emulador (1440 px en escritorio e iPhone 12 en móvil):
 
@@ -95,10 +95,10 @@ npm run test:e2e
 
 ```
 
-* `npm test`: Ejecuta las pruebas unitarias de Angular.
-* `npm run test:import`: Valida el parser de Markdown y la copia JSON sin conexión.
-* `npm run test:rules`: Ejecuta las pruebas de reglas de seguridad contra el emulador de Firestore.
-* `npm run lint`: Verifica el formato del código con Prettier.
+- `npm test`: Ejecuta las pruebas unitarias de Angular.
+- `npm run test:import`: Valida el parser de Markdown y la copia JSON sin conexión.
+- `npm run test:rules`: Ejecuta las pruebas de reglas de seguridad contra el emulador de Firestore.
+- `npm run lint`: Verifica el formato del código con Prettier.
 
 ### Comandos de Mantenimiento en la Nube
 
@@ -120,33 +120,33 @@ npx tsx scripts/migrate-challenges.ts --project devchronicle-hugo --apply
 
 ## Estructura del Proyecto
 
-| Ruta | Responsabilidad |
-| --- | --- |
-| `src/app/app.routes.ts` | Definición de rutas, redirecciones y vista comodín 404 |
-| `src/app/core` | Modelos de dominio, servicios de Firestore, autenticación con Google, Markdown y avisos |
-| `src/app/features` | Vistas principales: portada, archivo, lector de artículos, desafíos y Studio |
-| `src/app/shared` | Componentes compartidos: tarjetas, etiquetas, búsqueda y filtros, paginador, copiado, esqueletos, encabezado y pie de página |
-| `public/content` | Entradas en Markdown importadas a Firestore y empaquetadas como respaldo sin conexión |
-| `firestore.rules` | Reglas de acceso: lectura pública de contenido publicado, acceso total para administradores y escritura sin borrado para editores |
-| `firestore.indexes.json` | Índices compuestos (`status` + `publishedAt` para entradas; `status` + `order` para desafíos) |
-| `firebase.json` | Reescrituras de SPA en Hosting y puertos de emuladores |
-| `tools/devchronicle-mcp` | Servidor MCP local (`stdio`) para gestionar contenido con rol de editor |
-| `docs/files` | Documentación técnica, reglas de seguridad y guías operativas |
+| Ruta                     | Responsabilidad                                                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/app.routes.ts`  | Definición de rutas, redirecciones y vista comodín 404                                                                            |
+| `src/app/core`           | Modelos de dominio, servicios de Firestore, autenticación con Google, Markdown y avisos                                           |
+| `src/app/features`       | Vistas principales: portada, archivo, lector de artículos, desafíos y Studio                                                      |
+| `src/app/shared`         | Componentes compartidos: tarjetas, etiquetas, búsqueda y filtros, paginador, copiado, esqueletos, encabezado y pie de página      |
+| `public/content`         | Entradas en Markdown importadas a Firestore y empaquetadas como respaldo sin conexión                                             |
+| `firestore.rules`        | Reglas de acceso: lectura pública de contenido publicado, acceso total para administradores y escritura sin borrado para editores |
+| `firestore.indexes.json` | Índices compuestos (`status` + `publishedAt` para entradas; `status` + `order` para desafíos)                                     |
+| `firebase.json`          | Reescrituras de SPA en Hosting y puertos de emuladores                                                                            |
+| `tools/devchronicle-mcp` | Servidor MCP local (`stdio`) para gestionar contenido con rol de editor                                                           |
+| `docs/files`             | Documentación técnica, reglas de seguridad y guías operativas                                                                     |
 
 ## Documentación
 
-* [`docs/files/architecture.md`](https://www.google.com/search?q=docs/files/architecture.md) — Topología en tiempo de ejecución, rutas, flujo de datos y reglas de seguridad
-* [`docs/files/design.md`](https://www.google.com/search?q=docs/files/design.md) — Tokens visuales de libreta, tipografía y reglas de maquetación
-* [`docs/files/security-rules.md`](https://www.google.com/search?q=docs/files/security-rules.md) — Reglas de seguridad de Firestore y permisos de editor (en inglés)
-* [`docs/files/reglas-de-seguridad.md`](https://www.google.com/search?q=docs/files/reglas-de-seguridad.md) — Reglas de seguridad de Firestore (en español)
-* [`docs/files/autenticacion.md`](https://www.google.com/search?q=docs/files/autenticacion.md) — Inicio de sesión con Google para Studio y correo/contraseña para el publicador MCP
-* [`docs/files/modelo-de-datos.md`](https://www.google.com/search?q=docs/files/modelo-de-datos.md) — Esquemas de documentos en Firestore
-* [`docs/files/studio.md`](https://www.google.com/search?q=docs/files/studio.md) — Flujo de edición, previsualización y publicación en Studio
-* [`docs/files/hosting.md`](https://www.google.com/search?q=docs/files/hosting.md) — Despliegue, secretos de entorno y flujos de CI/CD
-* [`docs/files/emuladores.md`](https://www.google.com/search?q=docs/files/emuladores.md) — Ejecución local de los emuladores de Auth y Firestore
-* [`docs/files/importacion.md`](https://www.google.com/search?q=docs/files/importacion.md) — Importación de contenido Markdown hacia Firestore
-* [`docs/files/acabado-publico.md`](https://www.google.com/search?q=docs/files/acabado-publico.md) — Manejo de 404, metadatos Open Graph, sitemap y notas sobre prerenderizado
-* [`docs/files/PENDIENTES.md`](https://www.google.com/search?q=docs/files/PENDIENTES.md) — Decisiones técnicas abiertas y próximos pasos
+- [`docs/files/architecture.md`](https://www.google.com/search?q=docs/files/architecture.md) — Topología en tiempo de ejecución, rutas, flujo de datos y reglas de seguridad
+- [`docs/files/design.md`](https://www.google.com/search?q=docs/files/design.md) — Tokens visuales de libreta, tipografía y reglas de maquetación
+- [`docs/files/security-rules.md`](https://www.google.com/search?q=docs/files/security-rules.md) — Reglas de seguridad de Firestore y permisos de editor (en inglés)
+- [`docs/files/reglas-de-seguridad.md`](https://www.google.com/search?q=docs/files/reglas-de-seguridad.md) — Reglas de seguridad de Firestore (en español)
+- [`docs/files/autenticacion.md`](https://www.google.com/search?q=docs/files/autenticacion.md) — Inicio de sesión con Google para Studio y correo/contraseña para el publicador MCP
+- [`docs/files/modelo-de-datos.md`](https://www.google.com/search?q=docs/files/modelo-de-datos.md) — Esquemas de documentos en Firestore
+- [`docs/files/studio.md`](https://www.google.com/search?q=docs/files/studio.md) — Flujo de edición, previsualización y publicación en Studio
+- [`docs/files/hosting.md`](https://www.google.com/search?q=docs/files/hosting.md) — Despliegue, secretos de entorno y flujos de CI/CD
+- [`docs/files/emuladores.md`](https://www.google.com/search?q=docs/files/emuladores.md) — Ejecución local de los emuladores de Auth y Firestore
+- [`docs/files/importacion.md`](https://www.google.com/search?q=docs/files/importacion.md) — Importación de contenido Markdown hacia Firestore
+- [`docs/files/acabado-publico.md`](https://www.google.com/search?q=docs/files/acabado-publico.md) — Manejo de 404, metadatos Open Graph, sitemap y notas sobre prerenderizado
+- [`docs/files/PENDIENTES.md`](https://www.google.com/search?q=docs/files/PENDIENTES.md) — Decisiones técnicas abiertas y próximos pasos
 
 ## Autor
 
