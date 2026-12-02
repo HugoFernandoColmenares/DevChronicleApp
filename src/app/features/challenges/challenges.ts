@@ -4,9 +4,17 @@ import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { Challenge } from '@core/models/challenge.model';
+import { difficultyLabel } from '@core/models/challenge.logic';
 import { JournalError } from '@core/models/journal-error';
 import { ChallengeService } from '@core/services/challenge.service';
 import { SeoService } from '@core/services/seo.service';
+import { fold, paginate } from '@shared/catalog/paginate';
+import {
+  CatalogSelect,
+  CatalogSelectChange,
+  CatalogToolbarComponent,
+} from '@shared/catalog-toolbar/catalog-toolbar';
+import { PaginatorComponent } from '@shared/paginator/paginator';
 import { SkeletonLoaderComponent } from '@shared/skeleton-loader/skeleton-loader';
 import { environment } from '@env';
 
@@ -19,7 +27,7 @@ type ChallengeState =
 
 @Component({
   selector: 'dev-challenges',
-  imports: [RouterLink, SkeletonLoaderComponent],
+  imports: [CatalogToolbarComponent, PaginatorComponent, RouterLink, SkeletonLoaderComponent],
   templateUrl: './challenges.html',
   styleUrl: './challenges.css',
 })
@@ -29,6 +37,10 @@ export class ChallengesComponent {
   private readonly attempt = signal(0);
 
   readonly offline = this.service.offline;
+  readonly search = signal('');
+  readonly difficulty = signal<string | null>(null);
+  readonly language = signal<string | null>(null);
+  readonly page = signal(1);
   readonly state = toSignal(
     toObservable(this.attempt).pipe(
       switchMap(() =>
@@ -56,6 +68,59 @@ export class ChallengesComponent {
     return state.status === 'ready' && state.fallback === true;
   });
 
+  readonly languages = computed(() => {
+    const values = new Set<string>();
+    for (const item of this.state().items) {
+      if (item.language) {
+        values.add(item.language);
+      }
+    }
+    return [...values].sort((a, b) => a.localeCompare(b, 'es'));
+  });
+
+  readonly selects = computed<CatalogSelect[]>(() => [
+    {
+      id: 'difficulty',
+      label: 'Dificultad',
+      value: this.difficulty(),
+      allLabel: 'Todas las dificultades',
+      options: [
+        { value: 'warmup', label: 'Calentamiento' },
+        { value: 'practice', label: 'Práctica' },
+        { value: 'stretch', label: 'Reto' },
+      ],
+    },
+    {
+      id: 'language',
+      label: 'Lenguaje',
+      value: this.language(),
+      allLabel: 'Todos los lenguajes',
+      options: this.languages().map((language) => ({ value: language, label: language })),
+    },
+  ]);
+
+  readonly filtered = computed(() => {
+    const term = fold(this.search().trim());
+    const difficulty = this.difficulty();
+    const language = this.language();
+    return this.state().items.filter((item) => {
+      if (difficulty && item.difficulty !== difficulty) {
+        return false;
+      }
+      if (language && item.language !== language) {
+        return false;
+      }
+      if (!term) {
+        return true;
+      }
+      return fold(
+        [item.title, item.summary, item.language, item.articleTitle ?? '', ...item.tags].join(' '),
+      ).includes(term);
+    });
+  });
+
+  readonly pageWindow = computed(() => paginate(this.filtered(), this.page()));
+
   constructor() {
     this.seo.setPage({
       title: 'Desafíos',
@@ -82,16 +147,33 @@ export class ChallengesComponent {
     this.attempt.update((value) => value + 1);
   }
 
-  labelFor(difficulty: string): string {
-    switch (difficulty) {
-      case 'warmup':
-        return 'Calentamiento';
-      case 'practice':
-        return 'Práctica';
-      case 'stretch':
-        return 'Reto';
-      default:
-        return difficulty;
+  onSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(1);
+  }
+
+  onSelect(change: CatalogSelectChange): void {
+    if (change.id === 'difficulty') {
+      this.difficulty.set(change.value);
     }
+    if (change.id === 'language') {
+      this.language.set(change.value);
+    }
+    this.page.set(1);
+  }
+
+  clearFilters(): void {
+    this.search.set('');
+    this.difficulty.set(null);
+    this.language.set(null);
+    this.page.set(1);
+  }
+
+  goTo(page: number): void {
+    this.page.set(page);
+  }
+
+  labelFor(difficulty: string): string {
+    return difficultyLabel(difficulty);
   }
 }

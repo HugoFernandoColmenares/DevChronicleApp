@@ -106,6 +106,12 @@ function search(root: HTMLElement, value: string): void {
   input.dispatchEvent(new Event('input'));
 }
 
+function chooseTag(root: HTMLElement, value: string): void {
+  const select = root.querySelector('select[data-filter="tag"]') as HTMLSelectElement;
+  select.value = value;
+  select.dispatchEvent(new Event('change'));
+}
+
 describe('ArticlesComponent', () => {
   // Por defecto no hay copia sin conexión: las pruebas de caída ven el estado de error.
   let snapshot: { list: ReturnType<typeof vi.fn>; entry: ReturnType<typeof vi.fn> };
@@ -201,7 +207,7 @@ describe('ArticlesComponent', () => {
     buttonWithText(fixture.nativeElement, '.pager__step', 'Siguiente').click();
     await fixture.whenStable();
 
-    buttonWithText(fixture.nativeElement, '.filter', 'arquitectura').click();
+    chooseTag(fixture.nativeElement, 'arquitectura');
     await fixture.whenStable();
 
     expect(titles(fixture)).toEqual([
@@ -231,14 +237,17 @@ describe('ArticlesComponent', () => {
     const fixture = TestBed.createComponent(ArticlesComponent);
     await fixture.whenStable();
 
-    const filters = [...fixture.nativeElement.querySelectorAll('.filter')] as HTMLElement[];
-    const unified = filters.filter((node) => node.textContent?.trim() === 'arquitectura');
-    const english = filters.filter((node) => node.textContent?.trim() === 'architecture');
+    const select = fixture.nativeElement.querySelector(
+      'select[data-filter="tag"]',
+    ) as HTMLSelectElement;
+    const labels = [...select.options].map((option) => option.textContent?.trim());
+    const unified = labels.filter((label) => label === 'arquitectura');
+    const english = labels.filter((label) => label === 'architecture');
 
     expect(unified).toHaveLength(1);
     expect(english).toHaveLength(0);
-    // All + 10 normalized tags (architecture/arquitectura unidas).
-    expect(filters).toHaveLength(11);
+    // «Todas las etiquetas» + 10 etiquetas normalizadas (architecture/arquitectura unidas).
+    expect(select.options).toHaveLength(11);
   });
 
   it('falls back to updatedAt when an entry has no publish date', async () => {

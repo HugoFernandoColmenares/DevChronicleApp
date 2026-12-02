@@ -58,3 +58,16 @@ export function normalizeChallenge(draft: ChallengeDraft): ChallengeDraft {
     publishedAt: status === 'published' ? draft.publishedAt : null,
   };
 }
+
+export function difficultyLabel(difficulty: string): string {
+  switch (difficulty) {
+    case 'warmup':
+      return 'Calentamiento';
+    case 'practice':
+      return 'Práctica';
+    case 'stretch':
+      return 'Reto';
+    default:
+      return difficulty;
+  }
+}

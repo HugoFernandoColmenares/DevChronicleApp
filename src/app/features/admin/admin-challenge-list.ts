@@ -1,16 +1,26 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
 import { Challenge } from '@core/models/challenge.model';
+import { difficultyLabel } from '@core/models/challenge.logic';
 import { ChallengeService } from '@core/services/challenge.service';
 import { NotificationService } from '@core/services/notification.service';
+import { fold, paginate } from '@shared/catalog/paginate';
+import {
+  CatalogSelect,
+  CatalogSelectChange,
+  CatalogToolbarComponent,
+} from '@shared/catalog-toolbar/catalog-toolbar';
+import { PaginatorComponent } from '@shared/paginator/paginator';
 import { StudioBarComponent } from './studio-bar';
+
+const PAGE_SIZE = 8;
 
 @Component({
   selector: 'dev-admin-challenge-list',
-  imports: [DatePipe, RouterLink, StudioBarComponent],
+  imports: [CatalogToolbarComponent, DatePipe, PaginatorComponent, RouterLink, StudioBarComponent],
   templateUrl: './admin-challenge-list.html',
 })
 export class AdminChallengeListComponent {
@@ -19,6 +29,46 @@ export class AdminChallengeListComponent {
 
   readonly challenges = signal<Challenge[]>([]);
   readonly loading = signal(true);
+  readonly search = signal('');
+  readonly status = signal<string | null>(null);
+  readonly page = signal(1);
+
+  readonly selects = computed<CatalogSelect[]>(() => [
+    {
+      id: 'status',
+      label: 'Estado',
+      value: this.status(),
+      allLabel: 'Todos los estados',
+      options: [
+        { value: 'published', label: 'Publicados' },
+        { value: 'draft', label: 'Borradores' },
+      ],
+    },
+  ]);
+
+  readonly filtered = computed(() => {
+    const term = fold(this.search().trim());
+    const status = this.status();
+    return this.challenges().filter((challenge) => {
+      if (status && challenge.status !== status) {
+        return false;
+      }
+      if (!term) {
+        return true;
+      }
+      return fold(
+        [
+          challenge.title,
+          challenge.summary,
+          challenge.language,
+          challenge.articleTitle ?? '',
+          ...challenge.tags,
+        ].join(' '),
+      ).includes(term);
+    });
+  });
+
+  readonly pageWindow = computed(() => paginate(this.filtered(), this.page(), PAGE_SIZE));
 
   constructor() {
     this.challengesService
@@ -32,23 +82,36 @@ export class AdminChallengeListComponent {
         error: () => {
           this.loading.set(false);
           void this.notifications.error(
-            'Unable to load challenges',
-            'Firestore did not return the challenges. Confirm this account is in admins.',
+            'No se pudieron cargar los desafíos',
+            'Firestore no devolvió los desafíos. Confirma que esta cuenta esté en admins.',
           );
         },
       });
   }
 
-  labelFor(difficulty: string): string {
-    switch (difficulty) {
-      case 'warmup':
-        return 'Warm-up';
-      case 'practice':
-        return 'Practice';
-      case 'stretch':
-        return 'Stretch';
-      default:
-        return difficulty;
+  onSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(1);
+  }
+
+  onSelect(change: CatalogSelectChange): void {
+    if (change.id === 'status') {
+      this.status.set(change.value);
     }
+    this.page.set(1);
+  }
+
+  clearFilters(): void {
+    this.search.set('');
+    this.status.set(null);
+    this.page.set(1);
+  }
+
+  goTo(page: number): void {
+    this.page.set(page);
+  }
+
+  labelFor(difficulty: string): string {
+    return difficultyLabel(difficulty);
   }
 }

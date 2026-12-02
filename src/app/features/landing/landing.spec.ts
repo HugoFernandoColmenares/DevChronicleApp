@@ -93,29 +93,31 @@ describe('LandingComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('2 min');
   });
 
-  it('filters the catalog by tag and deduplicates shared tags', async () => {
+  it('introduces the project and only keeps the latest notes on the cover', async () => {
     watchPublished.mockReturnValue(
-      of([
-        entry({
-          slug: 'one',
-          title: 'One',
-          tags: ['angular', 'angular'],
-          publishedAt: '2026-02-02',
-        }),
-        entry({ slug: 'two', title: 'Two', tags: ['angular'], publishedAt: '2026-02-01' }),
-      ]),
+      of(
+        Array.from({ length: 6 }, (_, index) =>
+          entry({
+            slug: `note-${index}`,
+            title: `Note ${index}`,
+            publishedAt: new Date(Date.UTC(2026, 0, index + 1, 12)).toISOString(),
+          }),
+        ),
+      ),
     );
 
     const fixture = TestBed.createComponent(LandingComponent);
     await fixture.whenStable();
 
-    const filters = [...fixture.nativeElement.querySelectorAll('.filter')] as HTMLElement[];
-    expect(filters.filter((node) => node.textContent?.trim() === 'angular')).toHaveLength(1);
-
-    buttonWithText(fixture.nativeElement, '.filter', 'angular').click();
-    await fixture.whenStable();
-
-    expect(titles(fixture)).toEqual(['One', 'Two']);
+    const view = fixture.nativeElement as HTMLElement;
+    expect(view.textContent).toContain('Qué es este diario');
+    expect(view.textContent).toContain('NSFW');
+    expect(view.textContent).not.toContain('Entradas anteriores');
+    expect(
+      view.querySelector('a[href="https://freelance-portafolio-beta.vercel.app/#/projects"]'),
+    ).toBeTruthy();
+    expect(view.querySelector('a[href="https://feith-blog.vercel.app/"]')).toBeTruthy();
+    expect(titles(fixture)).toEqual(['Note 5', 'Note 4', 'Note 3', 'Note 2']);
   });
 
   it('falls back to updatedAt when an entry has no publish date', async () => {
@@ -201,18 +203,22 @@ describe('LandingComponent', () => {
 
     const view = fixture.nativeElement as HTMLElement;
     expect(snapshot.list).toHaveBeenCalledTimes(1);
-    expect(view.querySelector('.sticky-note')?.textContent).toContain('Estás leyendo sin conexión');
-    expect(view.textContent).toContain('Puede estar desactualizada');
-    expect(view.querySelector('.sticky-note time')?.getAttribute('datetime')).toBe(
+    expect(view.querySelector('.sticky-note:not(.nsfw-note)')?.textContent).toContain(
+      'Estás leyendo sin conexión',
+    );
+    expect(view.querySelector('.sticky-note:not(.nsfw-note)')?.textContent).toContain(
+      'Puede estar desactualizada',
+    );
+    expect(view.querySelector('.sticky-note:not(.nsfw-note) time')?.getAttribute('datetime')).toBe(
       '2026-11-20T17:00:00.000Z',
     );
     expect(titles(fixture)).toEqual(['Angular signals in practice', 'Older note']);
 
-    buttonWithText(view, '.sticky-note .btn', 'Intentar de nuevo').click();
+    buttonWithText(view, '.sticky-note:not(.nsfw-note) .btn', 'Intentar de nuevo').click();
     await fixture.whenStable();
 
     expect(watchPublished).toHaveBeenCalledTimes(2);
-    expect(view.querySelector('.sticky-note')).toBeNull();
+    expect(view.querySelector('.sticky-note:not(.nsfw-note)')).toBeNull();
   });
 
   it('never hides an outage: cached entries while offline still carry the notice', async () => {
@@ -234,7 +240,7 @@ describe('LandingComponent', () => {
 
     const view = fixture.nativeElement as HTMLElement;
     expect(titles(fixture)).toHaveLength(2);
-    expect(view.querySelector('.sticky-note')?.textContent).toContain(
+    expect(view.querySelector('.sticky-note:not(.nsfw-note)')?.textContent).toContain(
       'última copia guardada en este navegador',
     );
     expect(snapshot.list).not.toHaveBeenCalled();

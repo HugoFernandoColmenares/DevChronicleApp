@@ -13,20 +13,48 @@
     } @else if (entries().length === 0) {
       <p class="empty">Aún no hay entradas. Crea la primera nota.</p>
     } @else {
-      <div class="studio__rows">
-        @for (entry of entries(); track entry.slug) {
-          <a class="studio__row" [routerLink]="['/admin/edit', entry.slug]">
-            <span class="pill" [class.pill--on]="entry.status === 'published'">{{
-              entry.status === 'published' ? 'publicada' : 'borrador'
-            }}</span>
-            <span class="studio__row-title">{{ entry.title }}</span>
-            <span class="studio__row-meta">
-              {{ entry.category }}
-              · {{ entry.readingTimeMinutes }} min · {{ entry.updatedAt | date: 'd MMM y' }}
-            </span>
-          </a>
+      <dev-catalog-toolbar
+        [search]="search()"
+        searchLabel="Buscar entradas"
+        searchPlaceholder="Título, serie, etiqueta…"
+        [selects]="selects()"
+        (searchChange)="onSearch($event)"
+        (selectChange)="onSelect($event)"
+      />
+
+      @if (filtered().length === 0) {
+        <div class="empty-state">
+          <p class="empty">Ninguna entrada coincide con estos filtros.</p>
+          <button type="button" class="btn" (click)="clearFilters()">Limpiar filtros</button>
+        </div>
+      } @else {
+        <p class="results" role="status">
+          Mostrando {{ pageWindow().rangeStart }}–{{ pageWindow().rangeEnd }} de
+          {{ filtered().length }}
+        </p>
+        <div class="studio__rows">
+          @for (entry of pageWindow().pageItems; track entry.slug) {
+            <a class="studio__row" [routerLink]="['/admin/edit', entry.slug]">
+              <span class="pill" [class.pill--on]="entry.status === 'published'">{{
+                entry.status === 'published' ? 'publicada' : 'borrador'
+              }}</span>
+              <span class="studio__row-title">{{ entry.title }}</span>
+              <span class="studio__row-meta">
+                {{ entry.category }}
+                · {{ entry.readingTimeMinutes }} min · {{ entry.updatedAt | date: 'd MMM y' }}
+              </span>
+            </a>
+          }
+        </div>
+        @if (pageWindow().totalPages > 1) {
+          <dev-paginator
+            [page]="pageWindow().currentPage"
+            [totalPages]="pageWindow().totalPages"
+            label="Páginas del Estudio"
+            (pageChange)="goTo($event)"
+          />
         }
-      </div>
+      }
     }
   </div>
 </section>

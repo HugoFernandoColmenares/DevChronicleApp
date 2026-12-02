@@ -17,7 +17,9 @@ DEVCHRONICLE_EMAIL="publicador@devchronicle.local"
 DEVCHRONICLE_PASSWORD="(from your password manager)"
 ```
 
-The publisher account must exist in Firebase Auth (email/password) and have a document in `editors/{uid}`. See `docs/files/security-rules.md` and the phase 2 checklist.
+The publisher account must exist in Firebase Auth (email/password) and have a document in `editors/{uid}`. Editors can create, edit, publish, and unpublish. They cannot delete. See [`docs/files/security-rules.md`](../../docs/files/security-rules.md) and the Spanish note [`docs/files/reglas-de-seguridad.md`](../../docs/files/reglas-de-seguridad.md).
+
+Production account to create: `publicador@devchronicle.local`. Do not commit the password. On the emulators, `npm run seed:admin` creates `publicador@devchronicle.test` / `devchronicle-publicador`.
 
 ## Cursor
 
@@ -44,14 +46,14 @@ Add `"DEVCHRONICLE_PROJECT_ID": "demo-devchronicle"`, `"DEVCHRONICLE_AUTH_EMULAT
 
 ## Tools
 
-| Tool                                          | Purpose                                                         |
-| :-------------------------------------------- | :-------------------------------------------------------------- |
-| `list_articles` / `get_article`               | Read article metadata, Markdown, and `updateTime`.              |
-| `create_article_draft` / `update_article`     | Create or edit without publishing.                              |
-| `publish_article` / `unpublish_article`       | Change `status` with `expectedUpdateTime`.                      |
-| `list_challenges` / `get_challenge`           | Read challenges.                                                |
-| `create_challenge_draft` / `update_challenge` | Create or edit a drill; `articleSlug` copies the article title. |
-| `publish_challenge` / `unpublish_challenge`   | Change `status` with `expectedUpdateTime`.                      |
+| Tool                                          | Purpose                                                                            |
+| :-------------------------------------------- | :--------------------------------------------------------------------------------- |
+| `list_articles` / `get_article`               | List metadata only (no Markdown). `get_article` returns the body and `updateTime`. |
+| `create_article_draft` / `update_article`     | Create or edit without changing `status`.                                          |
+| `publish_article` / `unpublish_article`       | Patch `status` with `expectedUpdateTime`. Does not resend the Markdown.            |
+| `list_challenges` / `get_challenge`           | List metadata only (no prompt, hint, or solution).                                 |
+| `create_challenge_draft` / `update_challenge` | Create or edit a drill; `articleSlug` copies the article title.                    |
+| `publish_challenge` / `unpublish_challenge`   | Patch `status` with `expectedUpdateTime`. Does not resend the drill text.          |
 
 There is no delete tool. Deletion stays in the Studio with an admin account.
 

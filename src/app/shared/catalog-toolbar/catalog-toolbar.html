@@ -1,0 +1,28 @@
+<div class="toolbar">
+  <label class="search">
+    <span class="search__label">{{ searchLabel() }}</span>
+    <input
+      type="search"
+      [value]="search()"
+      (input)="onSearch($event)"
+      [attr.placeholder]="searchPlaceholder()"
+      autocomplete="off"
+    />
+  </label>
+
+  @for (filter of selects(); track filter.id) {
+    <label class="search">
+      <span class="search__label">{{ filter.label }}</span>
+      <select
+        [attr.data-filter]="filter.id"
+        [value]="filter.value ?? ''"
+        (change)="onSelect(filter.id, $event)"
+      >
+        <option value="">{{ filter.allLabel }}</option>
+        @for (option of filter.options; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  }
+</div>

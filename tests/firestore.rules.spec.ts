@@ -210,7 +210,7 @@ describe('firestore rules', () => {
     );
   });
 
-  it('lets an editor write drafts but not publish, delete, or touch roles', async () => {
+  it('lets an editor publish and unpublish, but not delete or touch roles', async () => {
     const db = testEnv.authenticatedContext('editor-1').firestore();
     await assertSucceeds(getDoc(doc(db, 'editors/editor-1')));
     await assertSucceeds(getDoc(doc(db, 'challenges/secret-drill')));
@@ -218,10 +218,10 @@ describe('firestore rules', () => {
     await assertSucceeds(
       setDoc(doc(db, 'challenges/editor-drill'), challenge('editor-drill', 'draft')),
     );
-    await assertFails(
+    await assertSucceeds(
       setDoc(doc(db, 'challenges/editor-drill'), challenge('editor-drill', 'published')),
     );
-    await assertFails(
+    await assertSucceeds(
       setDoc(doc(db, 'challenges/public-drill'), challenge('public-drill', 'draft')),
     );
     await assertFails(deleteDoc(doc(db, 'challenges/editor-drill')));
@@ -230,15 +230,16 @@ describe('firestore rules', () => {
     await assertFails(setDoc(doc(db, 'admins/editor-1'), { email: 'editor@devchronicle.test' }));
   });
 
-  it('lets an editor create a draft entry and its body, but not publish it', async () => {
+  it('lets an editor publish an entry and update its body', async () => {
     const db = testEnv.authenticatedContext('editor-1').firestore();
     await assertSucceeds(setDoc(doc(db, 'entries/editor-note'), entry('editor-note', 'draft')));
     await assertSucceeds(
       setDoc(doc(db, 'entries/editor-note/body/current'), { markdown: 'Draft body' }),
     );
-    await assertFails(setDoc(doc(db, 'entries/editor-note'), entry('editor-note', 'published')));
-    await assertFails(
+    await assertSucceeds(setDoc(doc(db, 'entries/editor-note'), entry('editor-note', 'published')));
+    await assertSucceeds(
       setDoc(doc(db, 'entries/public-note/body/current'), { markdown: 'Edited published body' }),
     );
+    await assertFails(deleteDoc(doc(db, 'entries/editor-note')));
   });
 });

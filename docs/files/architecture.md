@@ -70,7 +70,7 @@ El shell (`App`) siempre monta la cabecera y el pie del sitio y un `<main>` con 
 2. `AuthService` mantiene los signals `user` e `isAdmin`. Ser admin es que exista `admins/{uid}` (no hay campo de rol).
 3. `adminGuard`: anónimo → `/admin/login`; no admin → `/admin/denied`.
 4. Los clientes no pueden crear, listar, actualizar ni eliminar documentos de `admins` o `editors` (las reglas lo niegan). Los admins de producción se crean en la consola de Firebase; los emuladores usan `npm run seed:admin` (`local-admin` / `admin@devchronicle.test`).
-5. `editors/{uid}` es el rol limitado para API/MCP: puede crear y actualizar borradores, pero no eliminar, publicar ni cambiar roles mientras `editorStatusAllowed()` esté en modo solo-borradores. El seed del emulador crea `publicador@devchronicle.test`.
+5. `editors/{uid}` es la cuenta publicadora del MCP (correo y contraseña, no Google). Puede crear, editar, publicar y despublicar artículos y desafíos. No puede borrarlos ni escribir `admins` o `editors`. El seed del emulador crea `publicador@devchronicle.test`. En producción la cuenta prevista es `publicador@devchronicle.local`: hay que crearla en Authentication y añadir `editors/{uid}`.
 
 ## Modelo de datos
 
@@ -80,7 +80,7 @@ El shell (`App`) siempre monta la cabecera y el pie del sitio y un `<main>` con 
 
 **`challenges/{slug}`**: `slug`, `title`, `summary`, `difficulty` (`warmup`|`practice`|`stretch`), `tags[]`, `language`, `prompt`, `hint`, `solution`, opcional `articleSlug`/`articleTitle`, `order`, `status`, `publishedAt`, `updatedAt`. Un solo documento; los desafíos son cortos y no necesitan subcolección de cuerpo.
 
-**Reglas (resumen):** lectura pública de entradas, cuerpos y desafíos publicados; los borradores son invisibles para el público (se muestran como no encontrados); las escrituras exigen `isAdmin()` o `editors/{uid}` y el `validEntry`/`validChallenge` correspondiente; el id del cuerpo debe ser `current`. Los editores están limitados a borradores por `editorStatusAllowed()`.
+**Reglas (resumen):** lectura pública de entradas, cuerpos y desafíos publicados; los borradores son invisibles para el público (se muestran como no encontrados); las escrituras exigen `isAdmin()` o `editors/{uid}` y el `validEntry`/`validChallenge` correspondiente; el id del cuerpo debe ser `current`. Un editor puede publicar y despublicar. Solo un admin puede borrar.
 
 **Índices:** `entries (status, publishedAt)` para el catálogo público; `challenges (status, order)` para la lista pública de desafíos; `challenges (status, articleSlug, order)` para desafíos por artículo.
 

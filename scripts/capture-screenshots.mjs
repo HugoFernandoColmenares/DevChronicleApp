@@ -47,22 +47,17 @@ async function capturePublic(browser) {
   await page.getByRole('heading', { name: 'Publicadas recientemente' }).scrollIntoViewIfNeeded();
   await shot(page, 'landing-series.png');
 
-  await page.getByRole('heading', { name: 'Entradas anteriores' }).scrollIntoViewIfNeeded();
-  await shot(page, 'landing-earlier-desktop.png');
-
-  await go('/');
-  await waitForJournal(page);
-  const more = page.getByRole('button', { name: /Más etiquetas/ });
-  if ((await more.count()) > 0) {
-    await more.click();
-    await page.getByRole('button', { name: 'arquitectura' }).click();
-    await shot(page, 'landing-tag-filter-desktop.png');
-  }
+  await page.getByRole('heading', { name: 'Qué es este diario' }).scrollIntoViewIfNeeded();
+  await shot(page, 'landing-about-desktop.png');
 
   await go('/articles');
   await page.getByRole('heading', { name: /Todos los artículos/ }).waitFor();
   await page.locator('.card__title').first().waitFor({ timeout: 60_000 });
   await shot(page, 'articles-desktop.png');
+
+  await page.getByLabel('Buscar artículos').fill('');
+  await page.locator('select[data-filter="tag"]').selectOption({ index: 1 });
+  await shot(page, 'articles-tag-filter-desktop.png');
 
   await page.getByLabel('Buscar artículos').fill('nestjs');
   await shot(page, 'articles-search-desktop.png');
@@ -100,6 +95,7 @@ async function capturePublic(browser) {
 
   await go('/challenges');
   await page.getByRole('heading', { name: /Desafíos de programación/ }).waitFor();
+  await page.locator('.challenge-card').first().waitFor({ timeout: 60_000 });
   await shot(page, 'challenges-desktop.png');
 
   await go('/ruta-inexistente');
@@ -121,7 +117,7 @@ async function captureOutage(browser) {
   const go = opener(page);
 
   await go('/');
-  await page.locator('.sticky-note').waitFor({ timeout: 60_000 });
+  await page.locator('.sticky-note:not(.nsfw-note)').waitFor({ timeout: 60_000 });
   await shot(page, 'landing-offline-copy-desktop.png');
 
   await go('/post/angular-signals-in-practice');
@@ -188,6 +184,15 @@ async function captureStudio(browser) {
   await page.getByRole('heading', { name: 'Entradas' }).waitFor({ timeout: 30_000 });
   await shot(page, 'admin-list-desktop.png');
 
+  await page
+    .getByRole('navigation', { name: 'Secciones del Estudio' })
+    .getByRole('link', { name: 'Desafíos' })
+    .click();
+  await page.getByRole('heading', { name: 'Desafíos' }).waitFor();
+  await shot(page, 'admin-challenges-desktop.png');
+
+  await go('/admin');
+  await page.getByRole('heading', { name: 'Entradas' }).waitFor();
   await page.getByRole('link', { name: 'Nueva entrada' }).click();
   await page.getByLabel('Título').waitFor();
   await page.getByLabel('Título').fill('Borrador para las capturas');
@@ -258,6 +263,10 @@ async function captureMobile(browser) {
   await go('/admin/login');
   await page.getByRole('heading', { name: /Inicia sesión/ }).waitFor();
   await shot(page, 'admin-login-mobile.png');
+
+  await page.getByTestId('emulator-admin-signin').click();
+  await page.getByRole('heading', { name: 'Entradas' }).waitFor({ timeout: 30_000 });
+  await shot(page, 'admin-list-mobile.png');
 
   await context.close();
 }

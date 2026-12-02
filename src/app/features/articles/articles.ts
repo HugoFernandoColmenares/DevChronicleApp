@@ -10,21 +10,26 @@ import { JournalService } from '@core/services/journal.service';
 import { OfflineSnapshotService } from '@core/services/offline-snapshot.service';
 import { SeoService } from '@core/services/seo.service';
 import { ArticleCardComponent } from '@shared/article-card/article-card';
+import { fold, paginate } from '@shared/catalog/paginate';
+import {
+  CatalogSelect,
+  CatalogSelectChange,
+  CatalogToolbarComponent,
+} from '@shared/catalog-toolbar/catalog-toolbar';
 import { OfflineNoticeComponent } from '@shared/offline-notice/offline-notice';
+import { PaginatorComponent } from '@shared/paginator/paginator';
 import { SkeletonLoaderComponent } from '@shared/skeleton-loader/skeleton-loader';
-import { TagComponent } from '@shared/tag/tag';
 import { environment } from '@env';
-
-const PAGE_SIZE = 6;
 
 @Component({
   selector: 'dev-articles',
   imports: [
     ArticleCardComponent,
+    CatalogToolbarComponent,
     OfflineNoticeComponent,
+    PaginatorComponent,
     RouterLink,
     SkeletonLoaderComponent,
-    TagComponent,
   ],
   templateUrl: './articles.html',
   styleUrl: './articles.css',
@@ -97,33 +102,22 @@ export class ArticlesComponent {
       .filter((article) => !term || this.searchText(article).includes(term));
   });
 
-  readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filtered().length / PAGE_SIZE)));
+  readonly tagSelects = computed<CatalogSelect[]>(() => [
+    {
+      id: 'tag',
+      label: 'Etiqueta',
+      value: this.selectedTag(),
+      allLabel: 'Todas las etiquetas',
+      options: this.tags().map((tag) => ({ value: tag, label: tag })),
+    },
+  ]);
 
-  readonly currentPage = computed(() => Math.min(this.page(), this.totalPages()));
-
-  readonly pageItems = computed(() => {
-    const start = (this.currentPage() - 1) * PAGE_SIZE;
-    return this.filtered().slice(start, start + PAGE_SIZE);
-  });
-
-  readonly rangeStart = computed(() =>
-    this.filtered().length === 0 ? 0 : (this.currentPage() - 1) * PAGE_SIZE + 1,
-  );
-
-  readonly rangeEnd = computed(() =>
-    Math.min(this.currentPage() * PAGE_SIZE, this.filtered().length),
-  );
-
-  readonly visiblePages = computed(() => {
-    const total = this.totalPages();
-    const current = this.currentPage();
-    if (total <= 5) {
-      return Array.from({ length: total }, (_, index) => index + 1);
-    }
-
-    const start = Math.max(1, Math.min(current - 2, total - 4));
-    return Array.from({ length: 5 }, (_, index) => start + index);
-  });
+  readonly pageWindow = computed(() => paginate(this.filtered(), this.page()));
+  readonly totalPages = computed(() => this.pageWindow().totalPages);
+  readonly currentPage = computed(() => this.pageWindow().currentPage);
+  readonly pageItems = computed(() => this.pageWindow().pageItems);
+  readonly rangeStart = computed(() => this.pageWindow().rangeStart);
+  readonly rangeEnd = computed(() => this.pageWindow().rangeEnd);
 
   constructor() {
     this.seo.setPage({
@@ -147,19 +141,15 @@ export class ArticlesComponent {
     });
   }
 
-  onSearch(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    this.search.set(target.value);
+  onSearch(value: string): void {
+    this.search.set(value);
     this.page.set(1);
   }
 
-  clearSearch(): void {
-    this.search.set('');
-    this.page.set(1);
-  }
-
-  selectTag(tag: string | null): void {
-    this.selectedTag.set(this.selectedTag() === tag ? null : tag);
+  onSelect(change: CatalogSelectChange): void {
+    if (change.id === 'tag') {
+      this.selectedTag.set(change.value);
+    }
     this.page.set(1);
   }
 
@@ -175,14 +165,6 @@ export class ArticlesComponent {
 
   goTo(page: number): void {
     this.page.set(Math.min(Math.max(1, page), this.totalPages()));
-  }
-
-  previous(): void {
-    this.goTo(this.currentPage() - 1);
-  }
-
-  next(): void {
-    this.goTo(this.currentPage() + 1);
   }
 
   private searchText(article: ArticleMetadata): string {
@@ -203,11 +185,4 @@ export class ArticlesComponent {
       (a, b) => Date.parse(b.publishedAt ?? b.updatedAt) - Date.parse(a.publishedAt ?? a.updatedAt),
     );
   }
-}
-
-function fold(value: string): string {
-  return value
-    .toLocaleLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
 }

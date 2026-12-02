@@ -8,26 +8,41 @@ Las notas operativas están en `docs/files`. Repositorios relacionados: [DevChro
 
 ## Documentación
 
-| Documento                                                          | Contenido                                                                  |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| [`docs/files/architecture.md`](docs/files/architecture.md)         | Topología en ejecución, rutas, modelo de datos y comandos de compilación   |
-| [`docs/files/design.md`](docs/files/design.md)                     | Libreta de apuntes: tokens, tipografía, composición y estados sin conexión |
-| [`docs/files/audit.md`](docs/files/audit.md)                       | Hallazgos ordenados (de críticos a bajos) con capturas como evidencia      |
-| [`docs/files/improvement-plan.md`](docs/files/improvement-plan.md) | Plan por fases (mejoras rápidas → seguridad → diseño → extras)             |
-| [`docs/files/PENDIENTES.md`](docs/files/PENDIENTES.md)             | Cambios que quedan por aplicar, con pasos y forma de verificarlos          |
-| [`docs/screenshots/`](docs/screenshots/)                           | Capturas de escritorio y móvil de los estados públicos y del Estudio       |
+La guía en inglés de este repositorio está en [`README.en.md`](README.en.md).
 
-Las notas operativas (`autenticacion.md`, `modelo-de-datos.md`, `robustez-mvp.md` y otras) conviven en `docs/files` con el conjunto de auditoría.
+| Documento                                                                | Contenido                                                              | ¿Hoy?                                                             |
+| :----------------------------------------------------------------------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| [`docs/files/architecture.md`](docs/files/architecture.md)               | Topología, rutas, modelo, reglas y comandos                            | Vigente. Conservar.                                               |
+| [`docs/files/design.md`](docs/files/design.md)                           | Libreta de apuntes: tokens, tipografía y composición                   | Vigente. Conservar.                                               |
+| [`docs/files/security-rules.md`](docs/files/security-rules.md)           | Reglas y rol editor, en inglés (lo enlaza el MCP)                      | Vigente. Conservar.                                               |
+| [`docs/files/reglas-de-seguridad.md`](docs/files/reglas-de-seguridad.md) | La misma puerta de escritura, en español                               | Vigente. Conservar.                                               |
+| [`docs/files/autenticacion.md`](docs/files/autenticacion.md)             | Google en el Estudio y la cuenta editora del MCP                       | Vigente. Conservar.                                               |
+| [`docs/files/modelo-de-datos.md`](docs/files/modelo-de-datos.md)         | Documentos de Firestore                                                | Vigente. Conservar.                                               |
+| [`docs/files/studio.md`](docs/files/studio.md)                           | Cómo se usa el Estudio                                                 | Vigente. Conservar.                                               |
+| [`docs/files/hosting.md`](docs/files/hosting.md)                         | Despliegue, secretos y flujos                                          | Vigente. Conservar.                                               |
+| [`docs/files/emuladores.md`](docs/files/emuladores.md)                   | Auth y Firestore en local                                              | Vigente. Conservar.                                               |
+| [`docs/files/importacion.md`](docs/files/importacion.md)                 | Markdown hacia Firestore                                               | Vigente. Conservar.                                               |
+| [`docs/files/acabado-publico.md`](docs/files/acabado-publico.md)         | 404, Open Graph, sitemap                                               | Vigente. Conservar.                                               |
+| [`docs/files/PENDIENTES.md`](docs/files/PENDIENTES.md)                   | Decisiones que siguen abiertas (App Check, import al desplegar, H1/H3) | Vigente. Conservar.                                               |
+| [`docs/files/audit.md`](docs/files/audit.md)                             | Auditoría de noviembre de 2026, con capturas                           | Histórico. Se puede borrar si no hace falta el expediente.        |
+| [`docs/files/improvement-plan.md`](docs/files/improvement-plan.md)       | Plan por fases ya aplicado                                             | Histórico. Se puede borrar; lo abierto está en `PENDIENTES.md`.   |
+| [`docs/files/robustez-mvp.md`](docs/files/robustez-mvp.md)               | Bitácora de la primera pasada de robustez, ya en el código             | Histórico. Se puede borrar.                                       |
+| [`docs/files/ops-phase4.md`](docs/files/ops-phase4.md)                   | Extras de la fase 4; parte está repetida en `hosting.md`               | Se puede borrar después de copiar lo que no esté en `hosting.md`. |
+| `docs/files/diseno.md`                                                   | Solo redirigía a `design.md`                                           | Eliminado.                                                        |
+
+No borré el expediente histórico (`audit.md`, `improvement-plan.md`, `robustez-mvp.md`, `ops-phase4.md`): siguen enlazados entre sí. `diseno.md` sí se quitó porque no decía nada que no esté en `design.md`.
+
+[`docs/screenshots/`](docs/screenshots/) guarda capturas de escritorio y móvil.
 
 ## Superficies
 
-La portada abre con la marca y la línea del producto, sigue con «Temas del cuaderno» (una nube de etiquetas con las primeras 8 visibles y el botón «Más etiquetas») y luego presenta la entrada más reciente como una ficha con la nota adhesiva «Lo más reciente», un riel de entradas recientes y el resto de los apuntes. Las etiquetas filtran el catálogo sin salir de la página.
-
-El archivo en `/articles` lista todas las entradas publicadas, de la más reciente a la más antigua. Tiene búsqueda de texto en vivo, filtros por etiqueta y una paginación que vuelve a la primera página cada vez que cambia el filtro.
-
-![Archivo de artículos](docs/screenshots/articles-desktop.png)
+La portada (`/`) presenta el proyecto: qué es el diario, un enlace al [portafolio](https://freelance-portafolio-beta.vercel.app/#/projects) y otro al [blog de proyectos personales y dibujo](https://feith-blog.vercel.app/), con una nota adhesiva de que ese blog incluye material NSFW. Debajo solo están los últimos apuntes (la ficha más reciente y hasta tres más). El archivo completo no se vuelca en la portada.
 
 ![Portada de DevChronicle](docs/screenshots/landing-desktop.png)
+
+El archivo en `/articles` lista todas las entradas publicadas, de la más reciente a la más antigua. El buscador y la lista desplegable de etiquetas viven en `src/app/shared/catalog-toolbar`, y la paginación en `src/app/shared/paginator`, para reutilizarlos. Cada cambio de filtro vuelve a la primera página. Hay 6 entradas por página.
+
+![Archivo de artículos](docs/screenshots/articles-desktop.png)
 
 La ruta de artículo (`/post/:slug`) mantiene el cuerpo dentro de 70 caracteres, carga el resaltado de sintaxis de forma diferida y ofrece un control para copiar en cada bloque de código.
 
@@ -37,7 +52,9 @@ En pantallas estrechas las pestañas ocupan todo el ancho, la hoja pierde las pe
 
 ![Portada en una pantalla estrecha](docs/screenshots/landing-mobile.png)
 
-`/admin` es el Estudio de autoría. Requiere iniciar sesión con Google, y la cuenta debe tener un documento `admins/{uid}`. La pestaña «Estudio» solo aparece para esas cuentas; el resto entra desde «Acceso del autor», en el pie. El editor muestra una vista previa del Markdown antes de publicar y detecta si otra pestaña guardó antes.
+`/challenges` lista los desafíos publicados (el alias `/desafios` redirige ahí). Tiene el mismo buscador, listas desplegables de dificultad y lenguaje, y paginación. Si Firestore no responde, la página usa la copia incluida en el cliente y lo dice. El detalle de cada ejercicio está en `/challenges/:slug`.
+
+`/admin` es el Estudio de autoría. Requiere iniciar sesión con Google, y la cuenta debe tener un documento `admins/{uid}`. La pestaña «Estudio» solo aparece para esas cuentas; el resto entra desde «Acceso del autor», en el pie. Las dos listas (artículos y desafíos) se pueden buscar, filtrar por estado y paginar. En pantallas estrechas la barra de acciones se apila. El editor muestra una vista previa antes de publicar y detecta si otra pestaña guardó antes. El servidor MCP de `tools/devchronicle-mcp` escribe con la cuenta `editors/{uid}`: puede publicar y despublicar, y no puede borrar.
 
 ![Editor del Estudio](docs/screenshots/admin-editor.png)
 
@@ -138,7 +155,7 @@ El importador hace upsert de `public/content/*.md` por slug. Una importación a 
 | :----------------------- | :-------------------------------------------------------------------------------------- |
 | `src/app/core`           | Modelos, lecturas y escrituras en Firestore, autenticación con Google, Markdown, avisos |
 | `src/app/features`       | Catálogo de la portada, archivo paginado, visor de artículos, desafíos y Estudio        |
-| `src/app/shared`         | Tarjetas, etiquetas, copiar, esqueleto, sello y nota sin conexión, cabecera y pie       |
+| `src/app/shared`         | Tarjetas, etiquetas, buscador, paginador, copiar, esqueleto, cabecera y pie             |
 | `public/content`         | Archivos Markdown que se importan a Firestore                                           |
 | `firestore.rules`        | Lectura pública de entradas publicadas, escrituras de admins, `admins` solo por consola |
 | `firestore.indexes.json` | `status` + `publishedAt` para el catálogo público                                       |

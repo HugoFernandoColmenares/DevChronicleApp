@@ -67,28 +67,45 @@ async function main(): Promise<void> {
     };
 
     if (!apply) {
-      console.log(`[simulacro] crearía challenges/${challenge.slug} (order ${data.order})`);
+      console.log(
+        `[simulacro] crearía o publicaría challenges/${challenge.slug} (order ${data.order})`,
+      );
       continue;
     }
 
-    try {
-      await ref.create(data); // falla si ya existe: no pisa nada
+    const existing = await ref.get();
+    if (!existing.exists) {
+      await ref.create(data);
       created += 1;
       console.log(`creado ${challenge.slug}`);
-    } catch (error) {
-      const code = (error as { code?: number })?.code;
-      if (code === 6 /* ALREADY_EXISTS */) {
-        skipped += 1;
-        console.log(`ya existía ${challenge.slug}, no se toca`);
-      } else {
-        throw error;
-      }
+      continue;
     }
+
+    const current = existing.data() ?? {};
+    const hasPrompt = typeof current.prompt === 'string' && current.prompt.trim().length > 0;
+    if (current.status === 'published' && hasPrompt) {
+      skipped += 1;
+      console.log(`ya publicado ${challenge.slug}, no se toca`);
+      continue;
+    }
+
+    const patch = hasPrompt
+      ? {
+          status: 'published',
+          publishedAt: current.publishedAt ?? now,
+          updatedAt: now,
+        }
+      : { ...data, publishedAt: current.publishedAt ?? now, updatedAt: now };
+    await ref.set(patch, { merge: true });
+    created += 1;
+    console.log(
+      hasPrompt ? `publicado ${challenge.slug}` : `rellenado y publicado ${challenge.slug}`,
+    );
   }
 
   console.log(
     apply
-      ? `Listo: ${created} creados, ${skipped} ya existían.`
+      ? `Listo: ${created} escritos, ${skipped} ya publicados.`
       : 'Simulacro terminado. Agrega --apply para escribir.',
   );
 }

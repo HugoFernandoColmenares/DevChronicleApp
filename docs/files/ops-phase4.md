@@ -15,11 +15,11 @@ Extras que acompañan al MVP en Spark. Lo diferido queda diferido a propósito.
 
 ## Diferido (a conciencia)
 
-| Elemento                                | Motivo                                                        |
-| :-------------------------------------- | :------------------------------------------------------------ |
-| Roles `editor` / `admin` para varios    | MVP de un solo autor; `admins/{uid}` sigue siendo binario     |
-| Analítica respetuosa con la privacidad  | Aún no hay una decisión de producto que necesite telemetría   |
-| SSR completo o shell HTML con Functions | Fuera del plan Spark; ver la decisión en `acabado-publico.md` |
+| Elemento                                 | Motivo                                                                  |
+| :--------------------------------------- | :---------------------------------------------------------------------- |
+| Cuenta editora del MCP (`editors/{uid}`) | Ya existe: publica y despublica, no borra. Ver `reglas-de-seguridad.md` |
+| Analítica respetuosa con la privacidad   | Aún no hay una decisión de producto que necesite telemetría             |
+| SSR completo o shell HTML con Functions  | Fuera del plan Spark; ver la decisión en `acabado-publico.md`           |
 
 ## Secretos y variables
 

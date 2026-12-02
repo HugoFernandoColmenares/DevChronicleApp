@@ -6,6 +6,7 @@ import { map } from 'rxjs';
 
 import { ArticleMetadata, EntryStatus } from '@core/models/article.model';
 import { Challenge, ChallengeDifficulty, ChallengeDraft } from '@core/models/challenge.model';
+import { difficultyLabel } from '@core/models/challenge.logic';
 import {
   dateInputToDate,
   dateToInput,
@@ -111,6 +112,10 @@ export class AdminChallengeEditorComponent {
       });
   }
 
+  labelFor(difficulty: string): string {
+    return difficultyLabel(difficulty);
+  }
+
   markSlugTouched(): void {
     this.slugTouched = true;
   }
@@ -124,8 +129,8 @@ export class AdminChallengeEditorComponent {
 
   confirmDiscard(): Promise<boolean> {
     return this.notifications.confirm(
-      'Discard unsaved changes?',
-      'Leaving Studio now loses the edits in this challenge.',
+      '¿Descartar los cambios sin guardar?',
+      'Si sales del Estudio ahora, pierdes las ediciones de este desafío.',
     );
   }
 
@@ -142,8 +147,8 @@ export class AdminChallengeEditorComponent {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       void this.notifications.error(
-        'Check the challenge',
-        'Title, slug, summary, prompt, and publication date are required.',
+        'Revisa el desafío',
+        'El título, el slug, el resumen, el enunciado y la fecha de publicación son obligatorios.',
       );
       return;
     }
@@ -176,22 +181,22 @@ export class AdminChallengeEditorComponent {
       });
       this.expectedUpdatedAt = updatedAt;
       this.markClean();
-      void this.notifications.toast(status === 'published' ? 'Published' : 'Draft saved');
+      void this.notifications.toast(status === 'published' ? 'Publicado' : 'Borrador guardado');
       if (creating) {
         await this.router.navigate(['/admin/challenges/edit', value.slug], { replaceUrl: true });
       }
     } catch (error) {
       if (error instanceof JournalError && error.code === 'conflict' && this.editingSlug()) {
         const reload = await this.notifications.confirm(
-          'Challenge changed elsewhere',
-          'Another tab saved a newer revision. Reload that version? Your current edits will be discarded.',
+          'El desafío cambió en otra pestaña',
+          'Otra pestaña guardó una versión más reciente. ¿Quieres cargarla? Se descartarán tus ediciones actuales.',
         );
         if (reload) {
           await this.open(this.editingSlug());
         }
         return;
       }
-      void this.notifications.error('Save failed', this.message(error));
+      void this.notifications.error('No se pudo guardar', this.message(error));
     } finally {
       this.saving.set(false);
     }
@@ -203,8 +208,8 @@ export class AdminChallengeEditorComponent {
       return;
     }
     const confirmed = await this.notifications.confirm(
-      'Delete this challenge?',
-      'The drill leaves the practice catalog.',
+      '¿Eliminar este desafío?',
+      'El ejercicio sale del catálogo de práctica.',
     );
     if (!confirmed) {
       return;
@@ -214,10 +219,10 @@ export class AdminChallengeEditorComponent {
     try {
       await this.challengesService.remove(slug);
       this.markClean();
-      void this.notifications.toast('Challenge deleted');
+      void this.notifications.toast('Desafío eliminado');
       await this.router.navigateByUrl('/admin/challenges');
     } catch (error) {
-      void this.notifications.error('Delete failed', this.message(error));
+      void this.notifications.error('No se pudo eliminar', this.message(error));
     } finally {
       this.saving.set(false);
     }
@@ -272,7 +277,7 @@ export class AdminChallengeEditorComponent {
       this.setPreview(challenge.title, challenge.prompt, challenge.hint, challenge.solution);
       this.markClean();
     } catch (error) {
-      void this.notifications.error('Challenge unavailable', this.message(error));
+      void this.notifications.error('Desafío no disponible', this.message(error));
       await this.router.navigateByUrl('/admin/challenges');
     } finally {
       this.loading.set(false);
@@ -313,6 +318,6 @@ export class AdminChallengeEditorComponent {
   }
 
   private message(error: unknown): string {
-    return error instanceof JournalError ? error.message : 'Firestore rejected the change.';
+    return error instanceof JournalError ? error.message : 'Firestore rechazó el cambio.';
   }
 }

@@ -9,6 +9,34 @@
     </div>
   </header>
 
+  <section class="about" aria-labelledby="about-title">
+    <h2 class="about__title" id="about-title">Qué es este diario</h2>
+    <p>
+      DevChronicle es la libreta pública donde dejo ensayos y tutoriales sobre software que se puede
+      mantener: APIs por capas, el framework de turno y las decisiones que no quiero volver a buscar
+      en un chat. El texto vive en Markdown, se publica en Firestore y se lee aquí, en una hoja con
+      renglones. El archivo guarda todo el cuaderno; esta portada solo muestra lo último que subí.
+    </p>
+    <ul class="about__links">
+      <li>
+        <a [href]="portfolioUrl" target="_blank" rel="noopener noreferrer">
+          Portafolio de proyectos
+        </a>
+        <span>Trabajo de cliente y piezas que puedo enseñar en público.</span>
+      </li>
+      <li>
+        <a [href]="blogUrl" target="_blank" rel="noopener noreferrer">
+          Blog de proyectos personales y dibujo
+        </a>
+        <span>Bitácora aparte, con código propio y dibujo.</span>
+      </li>
+    </ul>
+    <aside class="sticky-note nsfw-note" role="note">
+      <p class="sticky-note__title">NSFW</p>
+      <p>Ese blog incluye dibujo para adultos. Ábrelo solo si te parece bien ver material NSFW.</p>
+    </aside>
+  </section>
+
   @if (loading()) {
     <dev-skeleton-loader />
   } @else if (outage() && articles().length === 0) {
@@ -23,56 +51,11 @@
       <dev-offline-notice [generatedAt]="copyGeneratedAt()" (retry)="retry()" />
     }
 
-    @if (tags().length > 0) {
-      <section class="topics" aria-labelledby="topics-title">
-        <h2 class="topics__title" id="topics-title">Temas del cuaderno</h2>
-        <div
-          class="filters"
-          [class.filters--open]="tagsExpanded()"
-          role="group"
-          aria-label="Filtrar por etiqueta"
-        >
-          <button
-            type="button"
-            class="filter filter--all"
-            [class.filter--on]="selectedTag() === null"
-            [attr.aria-pressed]="selectedTag() === null"
-            (click)="selectTag(null)"
-          >
-            Todas
-          </button>
-          @for (tag of visibleTags(); track tag) {
-            <button
-              type="button"
-              class="filter"
-              [class.filter--on]="selectedTag() === tag"
-              [attr.aria-pressed]="selectedTag() === tag"
-              (click)="selectTag(tag)"
-            >
-              <dev-tag [label]="tag" [active]="selectedTag() === tag" />
-            </button>
-          }
-          @if (tags().length > tagPreview) {
-            <button
-              type="button"
-              class="filter filter--more"
-              [attr.aria-expanded]="tagsExpanded()"
-              (click)="toggleTags()"
-            >
-              {{ tagsExpanded() ? 'Menos etiquetas' : 'Más etiquetas (' + tags().length + ')' }}
-            </button>
-          }
-        </div>
-      </section>
-    }
-
     @if (featured(); as lead) {
       <section class="featured" aria-label="Entrada destacada">
         <p class="featured__label">Lo más reciente</p>
         <dev-article-card [article]="lead" [featured]="true" />
       </section>
-    } @else if (selectedTag()) {
-      <p class="empty">Ninguna entrada usa esta etiqueta.</p>
     }
 
     @if (recent().length > 0) {
@@ -84,19 +67,6 @@
         <div class="recent-grid">
           @for (article of recent(); track article.slug) {
             <dev-article-card [article]="article" [compact]="true" />
-          }
-        </div>
-      </section>
-    }
-
-    @if (rest().length > 0) {
-      <section class="block">
-        <header class="block__head">
-          <h2 class="block__title">Entradas anteriores</h2>
-        </header>
-        <div class="blog-grid">
-          @for (article of rest(); track article.slug) {
-            <dev-article-card [article]="article" />
           }
         </div>
       </section>

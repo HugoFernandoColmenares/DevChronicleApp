@@ -90,32 +90,32 @@ test.describe('studio smoke', () => {
       .getByRole('navigation', { name: 'Secciones del Estudio' })
       .getByRole('link', { name: 'Desafíos' })
       .click();
-    await expect(page.getByRole('heading', { name: 'Challenges' })).toBeVisible({
+    await expect(page.getByRole('heading', { name: 'Desafíos' })).toBeVisible({
       timeout: 20_000,
     });
 
-    await page.getByRole('link', { name: 'New challenge' }).click();
-    await page.getByLabel('Title').fill('E2E practice drill');
+    await page.getByRole('link', { name: 'Nuevo desafío' }).click();
+    await page.getByLabel('Título').fill('E2E practice drill');
     await page.getByLabel('Slug').fill(slug);
-    await page.getByLabel('Summary').fill('Created by Playwright smoke.');
-    await page.getByLabel('Prompt').fill('Write a function that returns 42.');
-    await page.getByLabel('Hint').fill('function answer() {}');
-    await page.getByLabel('Solution').fill('function answer() { return 42; }');
-    await page.getByRole('button', { name: /Publish/i }).click();
-    // The "Published on" label also matches /Published/i, so wait for the post-save route instead.
+    await page.getByLabel('Resumen').fill('Created by Playwright smoke.');
+    await page.getByLabel('Enunciado').fill('Write a function that returns 42.');
+    await page.getByLabel('Pista').fill('function answer() {}');
+    await page.getByLabel('Solución').fill('function answer() { return 42; }');
+    await page.getByRole('button', { name: 'Publicar' }).click();
     await expect(page).toHaveURL(new RegExp(`/admin/challenges/edit/${slug}$`), {
       timeout: 20_000,
     });
 
     await page.goto('/challenges');
+    await page.getByLabel('Buscar desafíos').fill('E2E practice drill');
     await expect(page.getByRole('link', { name: /E2E practice drill/i })).toBeVisible({
       timeout: 20_000,
     });
 
     await page.goto(`/admin/challenges/edit/${slug}`);
-    await page.getByRole('button', { name: /Delete/i }).click();
+    await page.getByRole('button', { name: 'Eliminar' }).click();
     await page.getByRole('button', { name: 'Continuar' }).click();
-    await expect(page.getByRole('heading', { name: 'Challenges' })).toBeVisible({
+    await expect(page.getByRole('heading', { name: 'Desafíos' })).toBeVisible({
       timeout: 20_000,
     });
   });

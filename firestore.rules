@@ -19,13 +19,10 @@ service cloud.firestore {
       return isAdmin() || isEditor();
     }
 
-    // Variante "solo borradores" para la API: si la activas, el editor (agente) solo
-    // escribe en borrador y solo toca documentos que siguen en borrador. Tú publicas
-    // desde el Studio. Para permitir que el agente publique, cambia el cuerpo a `true`.
+    // Admins y editores pueden dejar el documento en draft o published.
+    // validEntry y validChallenge ya restringen el status. Borrar sigue siendo solo de admins.
     function editorStatusAllowed() {
-      return isAdmin()
-        || (request.resource.data.status == 'draft'
-            && (resource == null || resource.data.status == 'draft'));
+      return true;
     }
 
     function validSlug(slug) {
@@ -118,10 +115,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['markdown'])
           && request.resource.data.markdown is string
           && request.resource.data.markdown.size() > 0
-          && request.resource.data.markdown.size() < 200000
-          // Un editor solo cambia el cuerpo de un artículo que (tras la escritura) sigue en borrador.
-          && (isAdmin()
-              || getAfter(/databases/$(database)/documents/entries/$(slug)).data.status == 'draft');
+          && request.resource.data.markdown.size() < 200000;
         allow delete: if isAdmin();
       }
     }

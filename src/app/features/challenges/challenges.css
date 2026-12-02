@@ -116,6 +116,12 @@
   text-transform: uppercase;
 }
 
+.results {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
 .empty {
   color: var(--color-muted);
 }

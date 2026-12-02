@@ -4,27 +4,29 @@
  *
  * Env is read per call (not at import time) so `loadEnv()` can populate `.env` first.
  */
-export async function listPublished(collectionId) {
+export async function listPublished(collectionId, fieldPaths = []) {
   const projectId =
     process.env.FIREBASE_PROJECT_ID || process.env.DEVCHRONICLE_PROJECT_ID || 'devchronicle-hugo';
   const apiKey = process.env.FIREBASE_API_KEY || process.env.DEVCHRONICLE_WEB_API_KEY || '';
   const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
   const url = `${base}:runQuery${apiKey ? `?key=${apiKey}` : ''}`;
+  const structuredQuery = {
+    from: [{ collectionId }],
+    where: {
+      fieldFilter: {
+        field: { fieldPath: 'status' },
+        op: 'EQUAL',
+        value: { stringValue: 'published' },
+      },
+    },
+  };
+  if (fieldPaths.length > 0) {
+    structuredQuery.select = { fields: fieldPaths.map((fieldPath) => ({ fieldPath })) };
+  }
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      structuredQuery: {
-        from: [{ collectionId }],
-        where: {
-          fieldFilter: {
-            field: { fieldPath: 'status' },
-            op: 'EQUAL',
-            value: { stringValue: 'published' },
-          },
-        },
-      },
-    }),
+    body: JSON.stringify({ structuredQuery }),
     signal: AbortSignal.timeout(5000),
   });
 

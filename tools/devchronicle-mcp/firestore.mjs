@@ -37,6 +37,13 @@ export const commit = (writes) =>
 export const runQuery = (structuredQuery) =>
   call(`${ROOT}:runQuery`, { method: 'POST', body: JSON.stringify({ structuredQuery }) });
 
+/** Partial update. Only the keys of `data` are written, so publish does not resend the body. */
+export const patch = (path, data, precondition) => ({
+  update: { name: `${ROOT}/${path}`, fields: toFields(data) },
+  updateMask: { fieldPaths: Object.keys(data) },
+  ...(precondition ? { currentDocument: precondition } : {}),
+});
+
 // Conversión JS <-> valores de Firestore
 export function toValue(value) {
   if (value === null || value === undefined) return { nullValue: null };

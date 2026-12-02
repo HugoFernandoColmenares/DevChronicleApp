@@ -1,0 +1,29 @@
+<nav class="pager" [attr.aria-label]="label()">
+  <button type="button" class="pager__step" (click)="go(page() - 1)" [disabled]="page() === 1">
+    Anterior
+  </button>
+
+  <div class="pager__pages">
+    @for (number of pages(); track number) {
+      <button
+        type="button"
+        class="pager__page"
+        [class.pager__page--on]="number === page()"
+        [attr.aria-current]="number === page() ? 'page' : null"
+        [attr.aria-label]="'Página ' + number"
+        (click)="go(number)"
+      >
+        {{ number }}
+      </button>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="pager__step"
+    (click)="go(page() + 1)"
+    [disabled]="page() === totalPages()"
+  >
+    Siguiente
+  </button>
+</nav>

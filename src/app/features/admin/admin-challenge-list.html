@@ -1,34 +1,62 @@
 <section class="studio">
   <div class="container-fluid">
     <dev-studio-bar
-      heading="Challenges"
+      heading="Desafíos"
       [showNew]="true"
       newLink="/admin/challenges/new"
-      newLabel="New challenge"
+      newLabel="Nuevo desafío"
     />
 
     @if (loading()) {
-      <p class="empty">Loading challenges.</p>
+      <p class="empty">Cargando desafíos.</p>
     } @else if (challenges().length === 0) {
-      <p class="empty">No challenges yet. Create the first drill.</p>
+      <p class="empty">Aún no hay desafíos. Crea el primero.</p>
     } @else {
-      <div class="studio__rows">
-        @for (challenge of challenges(); track challenge.slug) {
-          <a class="studio__row" [routerLink]="['/admin/challenges/edit', challenge.slug]">
-            <span class="pill" [class.pill--on]="challenge.status === 'published'">{{
-              challenge.status
-            }}</span>
-            <span class="studio__row-title">{{ challenge.title }}</span>
-            <span class="studio__row-meta">
-              {{ labelFor(challenge.difficulty) }} · {{ challenge.language }}
-              @if (challenge.articleTitle) {
-                · {{ challenge.articleTitle }}
-              }
-              · {{ challenge.updatedAt | date: 'MMM d, y' }}
-            </span>
-          </a>
+      <dev-catalog-toolbar
+        [search]="search()"
+        searchLabel="Buscar desafíos"
+        searchPlaceholder="Título, lenguaje, tutorial…"
+        [selects]="selects()"
+        (searchChange)="onSearch($event)"
+        (selectChange)="onSelect($event)"
+      />
+
+      @if (filtered().length === 0) {
+        <div class="empty-state">
+          <p class="empty">Ningún desafío coincide con estos filtros.</p>
+          <button type="button" class="btn" (click)="clearFilters()">Limpiar filtros</button>
+        </div>
+      } @else {
+        <p class="results" role="status">
+          Mostrando {{ pageWindow().rangeStart }}–{{ pageWindow().rangeEnd }} de
+          {{ filtered().length }}
+        </p>
+        <div class="studio__rows">
+          @for (challenge of pageWindow().pageItems; track challenge.slug) {
+            <a class="studio__row" [routerLink]="['/admin/challenges/edit', challenge.slug]">
+              <span class="pill" [class.pill--on]="challenge.status === 'published'">{{
+                challenge.status === 'published' ? 'publicado' : 'borrador'
+              }}</span>
+              <span class="studio__row-title">{{ challenge.title }}</span>
+              <span class="studio__row-meta">
+                {{ labelFor(challenge.difficulty) }} · {{ challenge.language }}
+                @if (challenge.articleTitle) {
+                  · {{ challenge.articleTitle }}
+                }
+                · {{ challenge.updatedAt | date: 'd MMM y' }}
+              </span>
+            </a>
+          }
+        </div>
+        @if (pageWindow().totalPages > 1) {
+          <dev-paginator
+            [page]="pageWindow().currentPage"
+            [totalPages]="pageWindow().totalPages"
+            label="Páginas de desafíos"
+            (pageChange)="goTo($event)"
+          />
         }
-      </div>
+      }
     }
   </div>
 </section>

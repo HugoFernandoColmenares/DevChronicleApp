@@ -45,12 +45,12 @@ Todas están alojadas en `public/fonts` (licencias OFL; la de Caveat está en `p
 ## Patrones de composición
 
 - **Shell:** escritorio → cabecera con marca y pestañas (Diario / Artículos / Desafíos, y Estudio solo para cuentas autoras) → hoja con renglones, margen rojo y perforaciones → pie sobre el escritorio. La pestaña activa se funde con la hoja.
-- **Portada:** antetítulo manuscrito, marca, línea del producto con resaltador y acciones → «Temas del cuaderno» (nube de etiquetas con 8 visibles y botón «Más etiquetas») → ficha destacada con la nota adhesiva «Lo más reciente» → «Publicadas recientemente» → «Entradas anteriores».
-- **Archivo (`/articles`):** introducción y regreso → búsqueda → etiquetas → conteo de resultados → apuntes paginados (6 por página).
+- **Portada (`/`):** antetítulo manuscrito, marca, línea del producto y dos acciones. Debajo, «Qué es este diario», enlaces al portafolio y al blog personal (el blog lleva una nota adhesiva NSFW) y solo los últimos apuntes: la ficha «Lo más reciente» y hasta tres más. El archivo completo está en `/articles`.
+- **Archivo (`/articles`):** introducción y regreso → búsqueda de texto y lista desplegable de etiquetas → conteo → apuntes paginados (6 por página). El buscador y el paginador viven en `src/app/shared` para reutilizarlos.
 - **Lector (`/post/:slug`):** columna de ~70ch; cabecera con metadatos en monoespaciada y una raya de tinta; bloques de código color pizarra con botón de copiar.
-- **Desafíos:** fichas con margen rojo; el detalle repite la columna del lector.
+- **Desafíos:** búsqueda, listas de dificultad y lenguaje, fichas paginadas con margen rojo; el detalle repite la columna del lector.
 - **404 y 503:** número manuscrito en tinta roja, titular y dos acciones.
-- **Estudio:** mismos tokens sobre la misma hoja; filas como fichas, editor de dos columnas con vista previa en vivo y diálogos de SweetAlert2 con la paleta del sitio.
+- **Estudio:** mismos tokens sobre la misma hoja. Las listas de artículos y desafíos tienen búsqueda, estado y paginación. El editor es de dos columnas en escritorio y se apila en pantallas estrechas; los botones ocupan el ancho en móvil. Los diálogos de SweetAlert2 usan la paleta del sitio. El editor de desafíos está en español, igual que el de artículos.
 
 ## Estados de caída y copia sin conexión
 
@@ -64,7 +64,7 @@ Mínimo y con `prefers-reduced-motion`: entrada suave del encabezado de la porta
 
 ## Accesibilidad
 
-Enlace «Saltar al contenido», `<main>` enfocable, navegación etiquetada, `aria-pressed` en los filtros, `aria-expanded` en «Más etiquetas», `aria-live` en resultados y en la nota sin conexión, `aria-current` en el paginador y foco visible de 2 px. La prueba E2E corre axe sobre la portada.
+Enlace «Saltar al contenido», `<main>` enfocable, navegación etiquetada, etiquetas visibles en el buscador y en las listas desplegables, `aria-live` en el conteo y en la nota sin conexión, `aria-current` en el paginador y foco visible de 2 px. La prueba E2E corre axe sobre la portada.
 
 ## Capturas
 

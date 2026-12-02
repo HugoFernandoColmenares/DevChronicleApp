@@ -26,49 +26,14 @@
         <dev-offline-notice [generatedAt]="copyGeneratedAt()" (retry)="retry()" />
       }
 
-      <div class="toolbar">
-        <label class="search">
-          <span class="search__label">Buscar artículos</span>
-          <input
-            type="search"
-            [value]="search()"
-            (input)="onSearch($event)"
-            placeholder="Título, etiqueta, autor…"
-            autocomplete="off"
-          />
-        </label>
-        @if (search().trim().length > 0) {
-          <button type="button" class="btn btn--quiet" (click)="clearSearch()">
-            Limpiar búsqueda
-          </button>
-        }
-        <p class="sort">Más recientes primero</p>
-      </div>
-
-      @if (tags().length > 0) {
-        <div class="filters" role="group" aria-label="Filtrar por etiqueta">
-          <button
-            type="button"
-            class="filter filter--all"
-            [class.filter--on]="selectedTag() === null"
-            [attr.aria-pressed]="selectedTag() === null"
-            (click)="selectTag(null)"
-          >
-            Todas
-          </button>
-          @for (tag of tags(); track tag) {
-            <button
-              type="button"
-              class="filter"
-              [class.filter--on]="selectedTag() === tag"
-              [attr.aria-pressed]="selectedTag() === tag"
-              (click)="selectTag(tag)"
-            >
-              <dev-tag [label]="tag" [active]="selectedTag() === tag" />
-            </button>
-          }
-        </div>
-      }
+      <dev-catalog-toolbar
+        [search]="search()"
+        searchLabel="Buscar artículos"
+        searchPlaceholder="Título, etiqueta, autor…"
+        [selects]="tagSelects()"
+        (searchChange)="onSearch($event)"
+        (selectChange)="onSelect($event)"
+      />
 
       @if (filtered().length === 0) {
         <div class="empty-state">
@@ -88,40 +53,12 @@
         </div>
 
         @if (totalPages() > 1) {
-          <nav class="pager" aria-label="Páginas de artículos">
-            <button
-              type="button"
-              class="pager__step"
-              (click)="previous()"
-              [disabled]="currentPage() === 1"
-            >
-              Anterior
-            </button>
-
-            <div class="pager__pages">
-              @for (number of visiblePages(); track number) {
-                <button
-                  type="button"
-                  class="pager__page"
-                  [class.pager__page--on]="number === currentPage()"
-                  [attr.aria-current]="number === currentPage() ? 'page' : null"
-                  [attr.aria-label]="'Página ' + number"
-                  (click)="goTo(number)"
-                >
-                  {{ number }}
-                </button>
-              }
-            </div>
-
-            <button
-              type="button"
-              class="pager__step"
-              (click)="next()"
-              [disabled]="currentPage() === totalPages()"
-            >
-              Siguiente
-            </button>
-          </nav>
+          <dev-paginator
+            [page]="currentPage()"
+            [totalPages]="totalPages()"
+            label="Páginas de artículos"
+            (pageChange)="goTo($event)"
+          />
         }
       }
     }

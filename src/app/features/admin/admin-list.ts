@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
@@ -7,11 +7,20 @@ import { ArticleMetadata } from '@core/models/article.model';
 import { ChallengeService } from '@core/services/challenge.service';
 import { JournalService } from '@core/services/journal.service';
 import { NotificationService } from '@core/services/notification.service';
+import { fold, paginate } from '@shared/catalog/paginate';
+import {
+  CatalogSelect,
+  CatalogSelectChange,
+  CatalogToolbarComponent,
+} from '@shared/catalog-toolbar/catalog-toolbar';
+import { PaginatorComponent } from '@shared/paginator/paginator';
 import { StudioBarComponent } from './studio-bar';
+
+const PAGE_SIZE = 8;
 
 @Component({
   selector: 'dev-admin-list',
-  imports: [DatePipe, RouterLink, StudioBarComponent],
+  imports: [CatalogToolbarComponent, DatePipe, PaginatorComponent, RouterLink, StudioBarComponent],
   templateUrl: './admin-list.html',
 })
 export class AdminListComponent {
@@ -22,6 +31,40 @@ export class AdminListComponent {
   readonly entries = signal<ArticleMetadata[]>([]);
   readonly loading = signal(true);
   readonly exporting = signal(false);
+  readonly search = signal('');
+  readonly status = signal<string | null>(null);
+  readonly page = signal(1);
+
+  readonly selects = computed<CatalogSelect[]>(() => [
+    {
+      id: 'status',
+      label: 'Estado',
+      value: this.status(),
+      allLabel: 'Todos los estados',
+      options: [
+        { value: 'published', label: 'Publicadas' },
+        { value: 'draft', label: 'Borradores' },
+      ],
+    },
+  ]);
+
+  readonly filtered = computed(() => {
+    const term = fold(this.search().trim());
+    const status = this.status();
+    return this.entries().filter((entry) => {
+      if (status && entry.status !== status) {
+        return false;
+      }
+      if (!term) {
+        return true;
+      }
+      return fold(
+        [entry.title, entry.category, entry.series, entry.author, ...entry.tags].join(' '),
+      ).includes(term);
+    });
+  });
+
+  readonly pageWindow = computed(() => paginate(this.filtered(), this.page(), PAGE_SIZE));
 
   constructor() {
     this.journal
@@ -74,5 +117,27 @@ export class AdminListComponent {
     } finally {
       this.exporting.set(false);
     }
+  }
+
+  onSearch(value: string): void {
+    this.search.set(value);
+    this.page.set(1);
+  }
+
+  onSelect(change: CatalogSelectChange): void {
+    if (change.id === 'status') {
+      this.status.set(change.value);
+    }
+    this.page.set(1);
+  }
+
+  clearFilters(): void {
+    this.search.set('');
+    this.status.set(null);
+    this.page.set(1);
+  }
+
+  goTo(page: number): void {
+    this.page.set(page);
   }
 }

@@ -72,9 +72,7 @@ función. La vista con `noindex` evita que Google indexe la URL como contenido v
 - `public/robots.txt` permite el catálogo, bloquea `/admin`, `/admin/**` y el alias `/articulos`, y
   declara el sitemap. Se genera en el build desde `NG_APP_SITE_URL`
   (`scripts/write-site-meta.mjs`).
-- `public/sitemap.xml` lista las rutas estables `/` y `/articles` con el mismo origen. Los artículos
-  se descubren desde el archivo; un sitemap dinámico con todos los slugs necesita una función o un
-  paso de build contra Firestore, fuera del alcance de Spark.
+- `public/sitemap.xml` lista `/`, `/articles`, `/challenges`, cada `/post/<slug>` de `public/content` (y de Firestore, si el build puede leerlo) y cada desafío publicado. Cada URL lleva `<lastmod>`. Lo genera `scripts/write-site-meta.mjs` en el build, sin Cloud Functions.
 - `firebase.json` añade `X-Robots-Tag: noindex, nofollow` a `/admin` y `/admin/**`, además de
   `X-Content-Type-Options: nosniff` y `Referrer-Policy: strict-origin-when-cross-origin`.
 

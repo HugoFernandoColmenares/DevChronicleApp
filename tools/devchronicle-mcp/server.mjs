@@ -3,7 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
-import { commit, fromDoc, getDoc, runQuery, write } from './firestore.mjs';
+import { commit, fromDoc, getDoc, patch, runQuery, write } from './firestore.mjs';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug en minúsculas con guiones');
 const tag = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -14,7 +14,35 @@ const noonUtc = (value) => new Date(`${value}T12:00:00.000Z`);
 const today = () => new Date().toISOString().slice(0, 10);
 const minutes = (value) =>
   Math.max(1, Math.round(value.trim().split(/\s+/).filter(Boolean).length / 200));
-const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] });
+const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data) }] });
+
+const ARTICLE_LIST_FIELDS = [
+  'slug',
+  'title',
+  'summary',
+  'status',
+  'tags',
+  'category',
+  'series',
+  'author',
+  'publishedAt',
+  'updatedAt',
+  'readingTimeMinutes',
+];
+const CHALLENGE_LIST_FIELDS = [
+  'slug',
+  'title',
+  'summary',
+  'status',
+  'difficulty',
+  'tags',
+  'language',
+  'order',
+  'articleSlug',
+  'articleTitle',
+  'publishedAt',
+  'updatedAt',
+];
 
 const equality = (fieldPath, value) => ({
   fieldFilter: {
@@ -28,7 +56,7 @@ const orderBy = (fieldPath, direction = 'ASCENDING') => ({
   direction,
 });
 
-async function queryDocuments(collectionId, filters = [], order = null, limit = 20) {
+async function queryDocuments(collectionId, filters = [], order = null, limit = 20, fields = null) {
   const structuredQuery = { from: [{ collectionId }], limit };
   if (filters.length === 1) {
     structuredQuery.where = filters[0];
@@ -37,6 +65,9 @@ async function queryDocuments(collectionId, filters = [], order = null, limit = 
   }
   if (order) {
     structuredQuery.orderBy = [order];
+  }
+  if (fields) {
+    structuredQuery.select = { fields: fields.map((fieldPath) => ({ fieldPath })) };
   }
   const rows = await runQuery(structuredQuery);
   return rows.filter((row) => row.document).map((row) => fromDoc(row.document));
@@ -53,7 +84,7 @@ server.registerTool(
   'list_articles',
   {
     title: 'Listar artículos',
-    description: 'Lista metadatos de artículos (slug, title, status, updatedAt).',
+    description: 'Metadatos de artículos, sin el Markdown. Usa get_article para el cuerpo.',
     inputSchema: {
       status: z.enum(['draft', 'published']).optional(),
       limit: z.number().int().min(1).max(100).default(20),
@@ -67,6 +98,7 @@ server.registerTool(
       filters,
       status ? null : orderBy('updatedAt', 'DESCENDING'),
       limit,
+      ARTICLE_LIST_FIELDS,
     );
     return ok(rows.map(strip));
   },
@@ -197,18 +229,15 @@ server.registerTool(
   {
     title: 'Publicar artículo',
     description:
-      'Pasa un borrador a published. Requiere expectedUpdateTime de get_article. En modo solo borradores fallará con permiso denegado.',
+      'Publica un borrador. Requiere expectedUpdateTime de get_article. No reenvía el Markdown.',
     inputSchema: { slug, expectedUpdateTime: z.string(), publishedOn: day },
     annotations: { destructiveHint: false, idempotentHint: false },
   },
   async ({ slug: articleSlug, expectedUpdateTime, publishedOn }) => {
-    const current = fromDoc(await getDoc(`entries/${articleSlug}`));
-    const data = strip(current);
     const result = await commit([
-      write(
+      patch(
         `entries/${articleSlug}`,
         {
-          ...data,
           status: 'published',
           publishedAt: noonUtc(publishedOn),
           updatedAt: new Date(),
@@ -233,12 +262,10 @@ server.registerTool(
     annotations: { destructiveHint: false, idempotentHint: false },
   },
   async ({ slug: articleSlug, expectedUpdateTime }) => {
-    const current = fromDoc(await getDoc(`entries/${articleSlug}`));
-    const data = strip(current);
     const result = await commit([
-      write(
+      patch(
         `entries/${articleSlug}`,
-        { ...data, status: 'draft', publishedAt: null, updatedAt: new Date() },
+        { status: 'draft', publishedAt: null, updatedAt: new Date() },
         { updateTime: expectedUpdateTime },
       ),
     ]);
@@ -252,7 +279,8 @@ server.registerTool(
   'list_challenges',
   {
     title: 'Listar retos',
-    description: 'Lista retos con filtros opcionales por estado y artículo relacionado.',
+    description:
+      'Metadatos de retos, sin enunciado, pista ni solución. Usa get_challenge para el texto.',
     inputSchema: {
       status: z.enum(['draft', 'published']).optional(),
       articleSlug: slug.optional(),
@@ -269,8 +297,8 @@ server.registerTool(
       : articleSlug
         ? null
         : orderBy('updatedAt', 'DESCENDING');
-    const rows = await queryDocuments('challenges', filters, order, limit);
-    return ok(rows);
+    const rows = await queryDocuments('challenges', filters, order, limit, CHALLENGE_LIST_FIELDS);
+    return ok(rows.map(({ prompt, hint, solution, ...rest }) => rest));
   },
 );
 
@@ -317,7 +345,9 @@ server.registerTool(
 
     let order = challenge.order;
     if (order === undefined) {
-      const highest = await queryDocuments('challenges', [], orderBy('order', 'DESCENDING'), 1);
+      const highest = await queryDocuments('challenges', [], orderBy('order', 'DESCENDING'), 1, [
+        'order',
+      ]);
       order = (highest[0]?.order ?? 0) + 10;
     }
 
@@ -420,13 +450,10 @@ server.registerTool(
     annotations: { destructiveHint: false, idempotentHint: false },
   },
   async ({ slug: challengeSlug, expectedUpdateTime, publishedOn }) => {
-    const current = fromDoc(await getDoc(`challenges/${challengeSlug}`));
-    const data = strip(current);
     const result = await commit([
-      write(
+      patch(
         `challenges/${challengeSlug}`,
         {
-          ...data,
           status: 'published',
           publishedAt: noonUtc(publishedOn ?? today()),
           updatedAt: new Date(),
@@ -451,12 +478,10 @@ server.registerTool(
     annotations: { destructiveHint: false, idempotentHint: false },
   },
   async ({ slug: challengeSlug, expectedUpdateTime }) => {
-    const current = fromDoc(await getDoc(`challenges/${challengeSlug}`));
-    const data = strip(current);
     const result = await commit([
-      write(
+      patch(
         `challenges/${challengeSlug}`,
-        { ...data, status: 'draft', publishedAt: null, updatedAt: new Date() },
+        { status: 'draft', publishedAt: null, updatedAt: new Date() },
         { updateTime: expectedUpdateTime },
       ),
     ]);
