@@ -42,6 +42,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Install MCP server
+        run: npm ci --prefix tools/devchronicle-mcp
+
       - name: Import tests
         run: npm run test:import
 
