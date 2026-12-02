@@ -10,31 +10,47 @@
   </header>
 
   <section class="about" aria-labelledby="about-title">
-    <h2 class="about__title" id="about-title">Qué es este diario</h2>
-    <p>
-      DevChronicle es la libreta pública donde dejo ensayos y tutoriales sobre software que se puede
-      mantener: APIs por capas, el framework de turno y las decisiones que no quiero volver a buscar
-      en un chat. El texto vive en Markdown, se publica en Firestore y se lee aquí, en una hoja con
-      renglones. El archivo guarda todo el cuaderno; esta portada solo muestra lo último que subí.
-    </p>
+    <div class="about__copy">
+      <h2 class="about__title" id="about-title">Qué es este diario</h2>
+      <p>
+        DevChronicle es una libreta pública de apuntes donde dejo ensayos y tutoriales sobre
+        software que he desarrollado: APIs por capas, el framework de turno y las decisiones que no
+        quiero volver a buscar en documentos. También existen proyectos o articulos sobre
+        tecnologías que me gustaría aprender, profundizar o mejorar. El texto vive en Markdown, se
+        publica en Firestore y se lee aquí, en una hoja con renglones. El archivo guarda todo el
+        cuaderno; esta portada solo muestra lo último que subí.
+      </p>
+    </div>
     <ul class="about__links">
       <li>
         <a [href]="portfolioUrl" target="_blank" rel="noopener noreferrer">
           Portafolio de proyectos
         </a>
-        <span>Trabajo de cliente y piezas que puedo enseñar en público.</span>
+        <span class="about__hint">Trabajo de cliente y piezas que puedo enseñar en público.</span>
       </li>
       <li>
-        <a [href]="blogUrl" target="_blank" rel="noopener noreferrer">
-          Blog de proyectos personales y dibujo
-        </a>
-        <span>Bitácora aparte, con código propio y dibujo.</span>
+        <span class="about__link-line">
+          <a [href]="blogUrl" target="_blank" rel="noopener noreferrer">
+            Blog de proyectos personales y dibujo
+          </a>
+          <span class="nsfw-pill" (keydown.escape)="nsfwOpen.set(false)">
+            <button
+              type="button"
+              class="nsfw-pill__mark"
+              aria-describedby="blog-nsfw"
+              [attr.aria-expanded]="nsfwOpen()"
+              (click)="nsfwOpen.update((open) => !open)"
+            >
+              NSFW
+            </button>
+            <span class="nsfw-pill__pop" id="blog-nsfw" role="tooltip" [class.is-open]="nsfwOpen()">
+              Ese blog incluye dibujo para adultos. Ábrelo solo si te parece bien ver material NSFW.
+            </span>
+          </span>
+        </span>
+        <span class="about__hint">Bitácora aparte, con código propio y dibujo.</span>
       </li>
     </ul>
-    <aside class="sticky-note nsfw-note" role="note">
-      <p class="sticky-note__title">NSFW</p>
-      <p>Ese blog incluye dibujo para adultos. Ábrelo solo si te parece bien ver material NSFW.</p>
-    </aside>
   </section>
 
   @if (loading()) {

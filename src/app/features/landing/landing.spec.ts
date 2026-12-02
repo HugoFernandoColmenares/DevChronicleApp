@@ -112,6 +112,11 @@ describe('LandingComponent', () => {
     const view = fixture.nativeElement as HTMLElement;
     expect(view.textContent).toContain('Qué es este diario');
     expect(view.textContent).toContain('NSFW');
+    expect(view.querySelector('.sticky-note.nsfw-note')).toBeNull();
+    const blog = view.querySelector('a[href="https://feith-blog.vercel.app/"]');
+    expect(blog?.parentElement?.querySelector('.nsfw-pill')).toBeTruthy();
+    expect(view.querySelector('#blog-nsfw')?.textContent).toContain('dibujo para adultos');
+    expect(view.querySelector('.card__title .marker')?.getAttribute('data-tone')).toBeTruthy();
     expect(view.textContent).not.toContain('Entradas anteriores');
     expect(
       view.querySelector('a[href="https://freelance-portafolio-beta.vercel.app/#/projects"]'),

@@ -32,6 +32,7 @@ export class LandingComponent {
   readonly portfolioUrl = 'https://freelance-portafolio-beta.vercel.app/#/projects';
   readonly blogUrl = 'https://feith-blog.vercel.app/';
   readonly loading = signal(true);
+  readonly nsfwOpen = signal(false);
   readonly failed = signal(false);
   readonly offline = this.journal.offline;
   /** Fecha de la copia estática en uso; null cuando los datos vienen de Firestore o de su caché. */

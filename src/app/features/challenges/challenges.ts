@@ -8,6 +8,7 @@ import { difficultyLabel } from '@core/models/challenge.logic';
 import { JournalError } from '@core/models/journal-error';
 import { ChallengeService } from '@core/services/challenge.service';
 import { SeoService } from '@core/services/seo.service';
+import { markerTone } from '@shared/catalog/marker-tone';
 import { fold, paginate } from '@shared/catalog/paginate';
 import {
   CatalogSelect,
@@ -37,6 +38,7 @@ export class ChallengesComponent {
   private readonly attempt = signal(0);
 
   readonly offline = this.service.offline;
+  readonly toneFor = markerTone;
   readonly search = signal('');
   readonly difficulty = signal<string | null>(null);
   readonly language = signal<string | null>(null);

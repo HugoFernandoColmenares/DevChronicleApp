@@ -86,11 +86,69 @@
   font-weight: 700;
 }
 
-.about__links span {
+.about__link-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.about__hint {
   display: block;
   margin-top: 0.15rem;
   color: var(--color-muted);
   font-size: 0.95rem;
+}
+
+.nsfw-pill {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.nsfw-pill__mark {
+  padding: 0.02rem 0.45rem 0.08rem;
+  border: 1px solid var(--color-sticky-edge);
+  border-radius: 999px;
+  background: var(--color-sticky);
+  color: var(--color-sticky-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  cursor: help;
+}
+
+.nsfw-pill__pop {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 2.15rem);
+  right: 0;
+  width: min(16rem, 70vw);
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-sticky-edge);
+  border-radius: 0.2rem;
+  background: var(--color-sticky);
+  color: var(--color-sticky-ink);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 8px 18px -12px rgba(74, 58, 5, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nsfw-pill:hover .nsfw-pill__pop,
+.nsfw-pill:focus-within .nsfw-pill__pop,
+.nsfw-pill__pop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .featured__label {
@@ -185,6 +243,24 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (min-width: 62rem) {
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.8fr);
+    align-items: center;
+    column-gap: 2.75rem;
+    max-width: none;
+  }
+
+  .about__links {
+    margin: 0;
+  }
+
+  .nsfw-pill__pop {
+    right: 3.25rem;
   }
 }
 

@@ -9,9 +9,9 @@
   gap: 0.45rem;
   margin: 0;
   padding: 0.2rem 0.6rem;
-  border: 2px solid var(--color-stamp, #b42318);
+  border: 2px solid var(--color-stamp);
   border-radius: 0.3rem;
-  color: var(--color-stamp, #b42318);
+  color: var(--color-stamp);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -26,12 +26,6 @@
   height: 0.5rem;
   border-radius: 50%;
   background: currentColor;
-}
-
-@media (prefers-color-scheme: dark) {
-  .medal {
-    --color-stamp: #fca5a5;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

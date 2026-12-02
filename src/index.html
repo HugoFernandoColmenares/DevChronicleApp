@@ -5,7 +5,23 @@
     <title>Notas de campo para software que funciona · DevChronicle</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#162032" />
+    <meta name="theme-color" content="#e6e9e2" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('devchronicle-theme');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : dark ? 'dark' : 'light';
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d131a' : '#e6e9e2');
+        } catch {
+          /* Sin almacenamiento la libreta sigue el tema del sistema. */
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="DevChronicle es un diario basado en Markdown con notas de software, arquitectura y práctica con Angular."
@@ -44,7 +60,8 @@
       content="https://devchronicle-hugo.web.app/social/devchronicle-cover.png"
     />
 
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
   </head>
   <body>
     <app-root></app-root>

@@ -7,7 +7,9 @@
   </div>
 
   <h2 class="card__title">
-    <a [routerLink]="['/post', article().slug]">{{ article().title }}</a>
+    <a [routerLink]="['/post', article().slug]">
+      <span class="marker" [attr.data-tone]="markerTone()">{{ article().title }}</span>
+    </a>
   </h2>
 
   <p class="card__excerpt">{{ article().summary }}</p>

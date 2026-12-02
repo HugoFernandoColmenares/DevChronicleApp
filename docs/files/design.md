@@ -8,7 +8,7 @@ Este archivo describe el sistema tal como está implementado en `src/styles.css`
 
 - **Nombre:** DevChronicle, con la nota manuscrita «libreta de apuntes de software» bajo la marca.
 - **Voz:** directa y técnica, en español. Solo se conservan en inglés los nombres propios de software (Firebase Studio, Android Studio, etc.).
-- **Marca gráfica:** monograma «DC» sobre una hoja con renglones (`site-header.html`).
+- **Marca gráfica:** monograma «DC» sobre una hoja con renglones (`site-header.html`). El icono de la pestaña es `public/favicon.svg` (la misma hoja, con margen rojo y un trazo de resaltador), y `favicon.ico` es su copia para navegadores viejos.
 
 ## Tokens (`:root` en `src/styles.css`)
 
@@ -29,7 +29,7 @@ Este archivo describe el sistema tal como está implementado en `src/styles.css`
 
 Contraste (WCAG AA): tinta sobre papel ≈ 15:1, texto secundario ≈ 7:1, acento sobre papel ≈ 5,4:1 y texto blanco sobre el botón de acento ≈ 5,5:1. En oscuro, tinta ≈ 14:1 y acento ≈ 9:1. Los números decorativos del 404/503 llevan `aria-hidden`.
 
-El modo oscuro se activa con `prefers-color-scheme: dark` («libreta nocturna»): solo cambian los tokens, no la composición.
+El tema sigue `prefers-color-scheme` hasta que quien lee elige claro u oscuro en el control de la cabecera (sol y luna). Esa elección se guarda en el navegador. Solo cambian los tokens, no la composición.
 
 ## Tipografía
 
@@ -45,7 +45,8 @@ Todas están alojadas en `public/fonts` (licencias OFL; la de Caveat está en `p
 ## Patrones de composición
 
 - **Shell:** escritorio → cabecera con marca y pestañas (Diario / Artículos / Desafíos, y Estudio solo para cuentas autoras) → hoja con renglones, margen rojo y perforaciones → pie sobre el escritorio. La pestaña activa se funde con la hoja.
-- **Portada (`/`):** antetítulo manuscrito, marca, línea del producto y dos acciones. Debajo, «Qué es este diario», enlaces al portafolio y al blog personal (el blog lleva una nota adhesiva NSFW) y solo los últimos apuntes: la ficha «Lo más reciente» y hasta tres más. El archivo completo está en `/articles`.
+- **Portada (`/`):** antetítulo manuscrito, marca, línea del producto y dos acciones. Debajo, «Qué es este diario». En pantallas grandes el texto queda a un lado y los enlaces al frente. El blog lleva una pastilla `NSFW` junto al enlace; el aviso completo sale en un cartel al pasar el cursor, al enfocar o al pulsar. Solo se muestran los últimos apuntes: la ficha «Lo más reciente» y hasta tres más. El archivo completo está en `/articles`.
+- **Resaltador (`.marker`):** banda sobre el texto. En los títulos de ficha el color rota entre amarillo, rosa, menta y cielo, siempre el mismo para el mismo slug. El resto de la clase sigue en amarillo.
 - **Archivo (`/articles`):** introducción y regreso → búsqueda de texto y lista desplegable de etiquetas → conteo → apuntes paginados (6 por página). El buscador y el paginador viven en `src/app/shared` para reutilizarlos.
 - **Lector (`/post/:slug`):** columna de ~70ch; cabecera con metadatos en monoespaciada y una raya de tinta; bloques de código color pizarra con botón de copiar.
 - **Desafíos:** búsqueda, listas de dificultad y lenguaje, fichas paginadas con margen rojo; el detalle repite la columna del lector.

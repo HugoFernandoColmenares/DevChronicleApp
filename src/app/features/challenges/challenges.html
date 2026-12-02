@@ -59,7 +59,11 @@
                   <span class="difficulty">{{ labelFor(challenge.difficulty) }}</span>
                   <span class="language">{{ challenge.language }}</span>
                 </div>
-                <h2 class="challenge-card__title">{{ challenge.title }}</h2>
+                <h2 class="challenge-card__title">
+                  <span class="marker" [attr.data-tone]="toneFor(challenge.slug)">{{
+                    challenge.title
+                  }}</span>
+                </h2>
                 <p class="challenge-card__summary">{{ challenge.summary }}</p>
                 @if (challenge.articleSlug) {
                   <p class="challenge-card__related">Tutorial relacionado</p>
