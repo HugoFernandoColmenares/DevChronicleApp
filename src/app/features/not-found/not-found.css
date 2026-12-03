@@ -1,52 +1,22 @@
 .not-found {
   display: grid;
   gap: 0.6rem;
-  max-width: 44rem;
+  max-width: 52rem;
 }
 
-.not-found__code {
-  color: color-mix(in srgb, var(--color-margin) 80%, var(--color-paper));
-  font-family: var(--font-hand);
+.not-found .error-state__code {
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 0.85;
   transform: rotate(-3deg);
   transform-origin: left bottom;
-  font-size: clamp(5rem, 18vw, 9rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 0.85;
 }
 
-.not-found__kicker {
-  padding-top: 0.9rem;
-  color: var(--color-accent-ink);
-  font-family: var(--font-hand);
-  font-size: 1.55rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.not-found h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-
-.not-found__copy {
-  padding-top: 0.4rem;
-  color: var(--color-muted);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-
-.not-found__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.not-found .actions {
   padding-top: 1.4rem;
 }
 
-@media (max-width: 40rem) {
-  .not-found__actions .btn {
-    flex: 1 1 100%;
+@media (prefers-reduced-motion: reduce) {
+  .not-found .error-state__code {
+    transform: none;
   }
 }

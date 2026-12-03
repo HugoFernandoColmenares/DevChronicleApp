@@ -22,14 +22,3 @@
   gap: 0.35rem;
 }
 
-.foot a {
-  color: var(--color-accent-ink);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
-  text-underline-offset: 0.2em;
-}
-
-.foot a:hover,
-.foot a:focus-visible {
-  text-decoration-color: currentColor;
-}

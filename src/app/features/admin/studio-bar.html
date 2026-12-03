@@ -1,10 +1,10 @@
 <header class="studio__bar">
   <div>
-    <p class="studio__kicker">Estudio</p>
-    <h1>{{ heading() }}</h1>
+    <p class="kicker">Estudio</p>
+    <h1 class="title">{{ heading() }}</h1>
     @if (user(); as account) {
       @if (account.email) {
-        <p class="studio__who">{{ account.email }}</p>
+        <p class="muted studio__who">{{ account.email }}</p>
       }
     }
     <nav class="studio__tabs" aria-label="Secciones del Estudio">
@@ -17,7 +17,7 @@
       <a routerLink="/admin/challenges" routerLinkActive="is-active">Desafíos</a>
     </nav>
   </div>
-  <div class="studio__actions">
+  <div class="actions">
     @if (showExport()) {
       <button
         type="button"

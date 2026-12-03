@@ -84,7 +84,7 @@
             <textarea formControlName="solution" spellcheck="true"></textarea>
           </label>
 
-          <div class="studio__actions">
+          <div class="actions">
             <button type="button" class="btn" [disabled]="saving()" (click)="save('draft')">
               Guardar borrador
             </button>
@@ -108,7 +108,7 @@
           <h2>Vista previa</h2>
           <div class="article-canvas">
             <h3 class="preview__title">{{ title() || 'Sin título' }}</h3>
-            <p class="challenge-preview__meta">
+            <p class="meta meta--caps">
               <span>{{ labelFor(form.controls.difficulty.value) }}</span>
               <span>{{ form.controls.language.value }}</span>
             </p>

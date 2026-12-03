@@ -1,8 +1,8 @@
 <section class="studio">
   <div class="studio__narrow">
-    <p class="studio__kicker">Estudio</p>
-    <h1>Esta cuenta de Google no es de un autor.</h1>
-    <p class="studio__lead">
+    <p class="kicker">Estudio</p>
+    <h1 class="title">Esta cuenta de Google no es de un autor.</h1>
+    <p class="copy">
       @if (user(); as account) {
         Iniciaste sesión como {{ account.email || account.uid }}. Un autor agrega
         <span class="studio__code">admins/{{ account.uid }}</span> desde la consola de Firebase. La

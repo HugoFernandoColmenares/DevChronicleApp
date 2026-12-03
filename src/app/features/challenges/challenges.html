@@ -1,10 +1,10 @@
 <section class="page">
   <div class="container-fluid">
-    <header class="intro">
-      <div class="intro__copy">
+    <header class="split rule">
+      <div class="stack">
         <p class="kicker">Práctica</p>
-        <h1>Desafíos de programación.</h1>
-        <p>
+        <h1 class="title">Desafíos de programación.</h1>
+        <p class="copy">
           Ejercicios cortos para resolver en el editor que prefieras. Cada uno trae un enunciado,
           una pista para arrancar y una posible solución; descúbrelas cuando estés listo.
         </p>
@@ -55,20 +55,20 @@
           @for (challenge of pageWindow().pageItems; track challenge.slug) {
             <li>
               <a class="challenge-card" [routerLink]="['/challenges', challenge.slug]">
-                <div class="challenge-card__meta">
+                <div class="meta meta--caps">
                   <span class="difficulty">{{ labelFor(challenge.difficulty) }}</span>
-                  <span class="language">{{ challenge.language }}</span>
+                  <span>{{ challenge.language }}</span>
                 </div>
                 <h2 class="challenge-card__title">
                   <span class="marker" [attr.data-tone]="toneFor(challenge.slug)">{{
                     challenge.title
                   }}</span>
                 </h2>
-                <p class="challenge-card__summary">{{ challenge.summary }}</p>
+                <p class="copy">{{ challenge.summary }}</p>
                 @if (challenge.articleSlug) {
                   <p class="challenge-card__related">Tutorial relacionado</p>
                 }
-                <div class="challenge-card__tags">
+                <div class="cluster">
                   @for (tag of challenge.tags; track tag) {
                     <span class="chip">{{ tag }}</span>
                   }

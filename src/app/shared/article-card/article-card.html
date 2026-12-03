@@ -1,5 +1,5 @@
 <article class="card" [class.card--featured]="featured()" [class.card--compact]="compact()">
-  <div class="card__meta">
+  <div class="meta">
     @let when = article().publishedAt ?? article().updatedAt;
     <time [attr.datetime]="when">{{ when | date: 'd MMM y' }}</time>
     <span>{{ article().readingTimeMinutes }} min</span>
@@ -12,9 +12,9 @@
     </a>
   </h2>
 
-  <p class="card__excerpt">{{ article().summary }}</p>
+  <p class="copy card__excerpt">{{ article().summary }}</p>
 
-  <div class="card__tags">
+  <div class="cluster">
     @for (tag of article().tags; track tag) {
       <dev-tag [label]="tag" />
     }

@@ -1,18 +1,18 @@
 <section class="page">
-  <header class="hero">
-    <p class="hero__kicker">Cuaderno de trabajo de Hugo Colmenares</p>
+  <header class="hero stack">
+    <p class="kicker hero__kicker">Cuaderno de trabajo de Hugo Colmenares</p>
     <h1 class="hero__brand">{{ siteName }}</h1>
     <p class="hero__line">Notas de campo para <span class="marker">software que funciona</span>.</p>
-    <div class="hero__actions">
+    <div class="actions">
       <a class="btn btn--primary" routerLink="/articles">Explorar el archivo</a>
       <a class="btn" routerLink="/challenges">Practicar con desafíos</a>
     </div>
   </header>
 
-  <section class="about" aria-labelledby="about-title">
-    <div class="about__copy">
-      <h2 class="about__title" id="about-title">Qué es este diario</h2>
-      <p>
+  <section class="split about" aria-labelledby="about-title">
+    <div class="stack">
+      <h2 class="kicker" id="about-title">Qué es este diario</h2>
+      <p class="copy">
         DevChronicle es una libreta pública de apuntes donde dejo ensayos y tutoriales sobre
         software que he desarrollado: APIs por capas, el framework de turno y las decisiones que no
         quiero volver a buscar en documentos. También existen proyectos o articulos sobre
@@ -26,7 +26,7 @@
         <a [href]="portfolioUrl" target="_blank" rel="noopener noreferrer">
           Portafolio de proyectos
         </a>
-        <span class="about__hint">Trabajo de cliente y piezas que puedo enseñar en público.</span>
+        <span class="muted">Trabajo de cliente y piezas que puedo enseñar en público.</span>
       </li>
       <li>
         <span class="about__link-line">
@@ -48,7 +48,7 @@
             </span>
           </span>
         </span>
-        <span class="about__hint">Bitácora aparte, con código propio y dibujo.</span>
+        <span class="muted">Bitácora aparte, con código propio y dibujo.</span>
       </li>
     </ul>
   </section>
@@ -75,12 +75,12 @@
     }
 
     @if (recent().length > 0) {
-      <section class="block">
-        <header class="block__head">
-          <h2 class="block__title">Publicadas recientemente</h2>
-          <a class="block__link" routerLink="/articles">Ver todos los artículos</a>
+      <section class="stack">
+        <header class="cluster cluster--between rule">
+          <h2 class="title title--section">Publicadas recientemente</h2>
+          <a class="link" routerLink="/articles">Ver todos los artículos</a>
         </header>
-        <div class="recent-grid">
+        <div class="blog-grid">
           @for (article of recent(); track article.slug) {
             <dev-article-card [article]="article" [compact]="true" />
           }
