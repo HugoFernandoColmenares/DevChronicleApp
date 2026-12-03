@@ -1,4 +1,6 @@
 .bar {
+  display: flex;
+  justify-content: center;
   color: var(--color-ink);
 }
 
@@ -6,10 +8,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 0.75rem 1.5rem;
+  width: 100%;
   max-width: 78rem;
-  margin: 0 auto;
   padding: 1.25rem 1.25rem 0;
 }
 
@@ -69,6 +71,14 @@
   line-height: 1;
 }
 
+.bar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem 1rem;
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
@@ -78,8 +88,7 @@
 
 .nav__status {
   align-self: center;
-  margin-right: 0.5rem;
-  padding-bottom: 0.6rem;
+  padding: 0 0.5rem 0.6rem 0;
 }
 
 .nav__status:not(:has(.medal)) {
@@ -123,7 +132,6 @@
   display: inline-flex;
   align-self: center;
   gap: 0.1rem;
-  margin: 0 0 0.55rem auto;
   padding: 0.15rem;
   border: 1px solid var(--color-divider);
   border-radius: 999px;
@@ -173,13 +181,10 @@
 
 @media (max-width: 40rem) {
   .bar__inner {
-    padding: 0.85rem 0.5rem 0;
-  }
-
-  .bar__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
+    padding: 0.85rem 0.5rem 0;
   }
 
   .brand {
@@ -189,10 +194,15 @@
     padding-bottom: 0.25rem;
   }
 
+  .bar__end {
+    display: contents;
+  }
+
   .theme {
     grid-column: 2;
     grid-row: 1;
-    margin: 0 0 0.35rem;
+    align-self: end;
+    padding: 0.15rem 0.15rem 0.35rem;
   }
 
   .nav {
@@ -204,7 +214,7 @@
   .nav__status {
     order: -1;
     width: 100%;
-    padding-bottom: 0.4rem;
+    padding: 0 0 0.4rem;
   }
 
   .nav a {

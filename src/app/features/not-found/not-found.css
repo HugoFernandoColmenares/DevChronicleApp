@@ -1,9 +1,10 @@
 .not-found {
+  display: grid;
+  gap: 0.6rem;
   max-width: 44rem;
 }
 
 .not-found__code {
-  margin: 0;
   color: color-mix(in srgb, var(--color-margin) 80%, var(--color-paper));
   font-family: var(--font-hand);
   transform: rotate(-3deg);
@@ -15,7 +16,7 @@
 }
 
 .not-found__kicker {
-  margin: 1.5rem 0 0;
+  padding-top: 0.9rem;
   color: var(--color-accent-ink);
   font-family: var(--font-hand);
   font-size: 1.55rem;
@@ -24,7 +25,6 @@
 }
 
 .not-found h1 {
-  margin: 0.6rem 0 0;
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -32,7 +32,7 @@
 }
 
 .not-found__copy {
-  margin: 1rem 0 0;
+  padding-top: 0.4rem;
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -42,7 +42,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  padding-top: 1.4rem;
 }
 
 @media (max-width: 40rem) {

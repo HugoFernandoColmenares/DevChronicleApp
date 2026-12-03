@@ -1,20 +1,25 @@
+.page {
+  display: grid;
+  gap: 0;
+}
+
 .intro {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2rem;
-  padding-bottom: 2rem;
+  padding-bottom: 2.5rem;
   border-bottom: 2px solid var(--color-ink);
 }
 
 .intro__copy {
+  display: grid;
+  gap: 0.35rem;
   max-width: 44rem;
 }
 
 .kicker {
-  margin: 0 0 0.35rem;
   color: var(--color-accent-ink);
   font-family: var(--font-hand);
   font-size: 1.55rem;
@@ -23,7 +28,6 @@
 }
 
 .intro h1 {
-  margin: 0;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -31,14 +35,14 @@
 }
 
 .intro p {
-  margin: 1rem 0 0;
+  padding-top: 0.65rem;
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
 
 .results {
-  margin: 0 0 1.25rem;
+  padding: 0 0 1.25rem;
   color: var(--color-muted);
   font-size: 0.875rem;
 }

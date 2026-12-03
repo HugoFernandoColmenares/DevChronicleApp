@@ -42,6 +42,10 @@ El tema sigue `prefers-color-scheme` hasta que quien lee elige claro u oscuro en
 
 Todas están alojadas en `public/fonts` (licencias OFL; la de Caveat está en `public/fonts/LICENSE-caveat.txt`). La manuscrita nunca se usa para párrafos ni para texto por debajo de ~1,5 rem.
 
+## Espaciado
+
+El ritmo no se arma con `margin` de los hijos. Los grupos usan flex o grid y `gap`; el espacio hacia el borde de un bloque es `padding` del padre. En `src/` el único `margin` que queda es el reset universal (`*, *::before, *::after { margin: 0 }`) y el de `body`, para anular los márgenes del agente de usuario. `--color-margin` y `--margin-x` son la línea roja de la libreta, no márgenes CSS.
+
 ## Patrones de composición
 
 - **Shell:** escritorio → cabecera con marca y pestañas (Diario / Artículos / Desafíos, y Estudio solo para cuentas autoras) → hoja con renglones, margen rojo y perforaciones → pie sobre el escritorio. La pestaña activa se funde con la hoja.

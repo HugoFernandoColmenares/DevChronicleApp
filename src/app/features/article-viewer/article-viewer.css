@@ -1,11 +1,17 @@
+.reader {
+  display: grid;
+  gap: 2rem;
+}
+
 .mast {
+  display: grid;
+  gap: 0.85rem;
   padding-bottom: 1.5rem;
   border-bottom: 2px solid var(--color-ink);
 }
 
 .back {
   display: inline-flex;
-  margin-bottom: 2rem;
   color: var(--color-muted);
   font-size: 0.875rem;
   text-decoration: none;
@@ -27,7 +33,6 @@
 }
 
 .mast h1 {
-  margin: 0.85rem 0 0;
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -38,7 +43,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.25rem;
 }
 
 .empty {
@@ -53,7 +57,6 @@
 }
 
 .error-state__code {
-  margin: 0;
   color: color-mix(in srgb, var(--color-margin) 70%, var(--color-paper));
   font-family: var(--font-hand);
   font-size: clamp(3.5rem, 12vw, 6rem);
@@ -63,7 +66,6 @@
 }
 
 .error-state h1 {
-  margin: 0.5rem 0 0;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -71,7 +73,6 @@
 }
 
 .error-state__copy {
-  margin: 0;
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -81,7 +82,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  padding-top: 0.5rem;
 }
 
 @media (max-width: 40rem) {

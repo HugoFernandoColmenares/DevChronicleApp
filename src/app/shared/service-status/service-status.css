@@ -7,7 +7,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin: 0;
   padding: 0.2rem 0.6rem;
   border: 2px solid var(--color-stamp);
   border-radius: 0.3rem;

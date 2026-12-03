@@ -1,6 +1,10 @@
+.page {
+  display: grid;
+  gap: 2rem;
+}
+
 .back {
   display: inline-flex;
-  margin-bottom: 2rem;
   color: var(--color-accent-ink);
   font-size: 0.9rem;
   font-weight: 600;
@@ -14,14 +18,14 @@
 }
 
 .mast {
-  margin-bottom: 2.5rem;
+  display: grid;
+  gap: 0.85rem;
 }
 
 .mast__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -35,7 +39,6 @@
 }
 
 .mast h1 {
-  margin: 0;
   font-size: clamp(1.85rem, 4vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -43,7 +46,6 @@
 }
 
 .lede {
-  margin: 1rem 0 0;
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -53,7 +55,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 1.15rem;
 }
 
 .chip {
@@ -67,7 +68,8 @@
 }
 
 .panel {
-  margin-top: 2rem;
+  display: grid;
+  gap: 0.85rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-divider);
 }
@@ -78,20 +80,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
 }
 
 .panel h2 {
-  margin: 0 0 0.85rem;
   color: var(--color-muted);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.panel__head h2 {
-  margin: 0;
 }
 
 .prose {
@@ -100,12 +96,10 @@
 }
 
 .muted {
-  margin: 0;
   color: var(--color-muted);
 }
 
 .fence {
-  margin: 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
   border-radius: 0.5rem;
@@ -122,11 +116,12 @@
 }
 
 .error-state {
+  display: grid;
+  gap: 0.75rem;
   padding-block: 3rem;
 }
 
 .error-state__code {
-  margin: 0 0 0.5rem;
   color: color-mix(in srgb, var(--color-margin) 80%, var(--color-paper));
   font-family: var(--font-hand);
   font-size: 4rem;
@@ -135,12 +130,10 @@
 }
 
 .error-state h1 {
-  margin: 0;
   font-size: 1.75rem;
 }
 
 .error-state__copy {
-  margin: 0.75rem 0 0;
   color: var(--color-muted);
 }
 
@@ -148,11 +141,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  padding-top: 0.75rem;
 }
 
 .related {
-  margin: 0.75rem 0 0;
   font-size: 1rem;
 }
 

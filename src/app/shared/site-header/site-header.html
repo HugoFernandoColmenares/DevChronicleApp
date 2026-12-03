@@ -20,60 +20,62 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="Principal">
-      <span class="nav__status"><dev-service-status /></span>
-      <a
-        routerLink="/"
-        routerLinkActive="nav__link--active"
-        [routerLinkActiveOptions]="{ exact: true }"
-      >
-        Diario
-      </a>
-      <a routerLink="/articles" routerLinkActive="nav__link--active">Artículos</a>
-      <a routerLink="/challenges" routerLinkActive="nav__link--active">Desafíos</a>
-      @if (isAdmin()) {
-        <a class="nav__link--studio" routerLink="/admin" routerLinkActive="nav__link--active"
-          >Estudio</a
+    <div class="bar__end">
+      <nav class="nav" aria-label="Principal">
+        <span class="nav__status"><dev-service-status /></span>
+        <a
+          routerLink="/"
+          routerLinkActive="nav__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
         >
-      }
-    </nav>
+          Diario
+        </a>
+        <a routerLink="/articles" routerLinkActive="nav__link--active">Artículos</a>
+        <a routerLink="/challenges" routerLinkActive="nav__link--active">Desafíos</a>
+        @if (isAdmin()) {
+          <a class="nav__link--studio" routerLink="/admin" routerLinkActive="nav__link--active"
+            >Estudio</a
+          >
+        }
+      </nav>
 
-    <div class="theme" role="group" aria-label="Tema de la libreta">
-      <button
-        type="button"
-        class="theme__btn"
-        [attr.aria-pressed]="theme.theme() === 'light'"
-        (click)="theme.choose('light')"
-      >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="10" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-          <path
-            d="M10 2.4v1.7M10 15.9v1.7M2.4 10h1.7M15.9 10h1.7M4.5 4.5l1.2 1.2M14.3 14.3l1.2 1.2M15.5 4.5l-1.2 1.2M5.7 14.3l-1.2 1.2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-          />
-        </svg>
-        <span class="theme__name">Tema claro</span>
-      </button>
-      <button
-        type="button"
-        class="theme__btn"
-        [attr.aria-pressed]="theme.theme() === 'dark'"
-        (click)="theme.choose('dark')"
-      >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path
-            d="M13.8 3.1a6.4 6.4 0 1 0 3.1 12.2A6.7 6.7 0 0 1 13.8 3.1z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span class="theme__name">Tema oscuro</span>
-      </button>
+      <div class="theme" role="group" aria-label="Tema de la libreta">
+        <button
+          type="button"
+          class="theme__btn"
+          [attr.aria-pressed]="theme.theme() === 'light'"
+          (click)="theme.choose('light')"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path
+              d="M10 2.4v1.7M10 15.9v1.7M2.4 10h1.7M15.9 10h1.7M4.5 4.5l1.2 1.2M14.3 14.3l1.2 1.2M15.5 4.5l-1.2 1.2M5.7 14.3l-1.2 1.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="theme__name">Tema claro</span>
+        </button>
+        <button
+          type="button"
+          class="theme__btn"
+          [attr.aria-pressed]="theme.theme() === 'dark'"
+          (click)="theme.choose('dark')"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M13.8 3.1a6.4 6.4 0 1 0 3.1 12.2A6.7 6.7 0 0 1 13.8 3.1z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="theme__name">Tema oscuro</span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
