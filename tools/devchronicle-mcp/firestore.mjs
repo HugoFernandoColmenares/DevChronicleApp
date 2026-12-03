@@ -20,7 +20,7 @@ async function call(path, init = {}) {
     const status = body?.error?.status ?? response.status;
     const map = {
       PERMISSION_DENIED:
-        'Las reglas de Firestore rechazaron la escritura (campo inválido, rol sin permiso o modo solo borradores).',
+        'Las reglas de Firestore rechazaron la operación (campo inválido, cuenta sin rol de editor o de admin, o un borrado reservado al Estudio).',
       FAILED_PRECONDITION:
         'Conflicto: el documento cambió (o ya existe). Vuelve a leerlo con get_* y reintenta.',
       ALREADY_EXISTS: 'Ya existe un documento con ese slug.',

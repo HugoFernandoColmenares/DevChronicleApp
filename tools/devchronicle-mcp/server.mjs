@@ -4,6 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 
 import { commit, fromDoc, getDoc, patch, runQuery, write } from './firestore.mjs';
+import { articlePublicUrl, challengePublicUrl, draftVisibilityNote } from './public-url.mjs';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug en minúsculas con guiones');
 const tag = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -132,7 +133,7 @@ server.registerTool(
   {
     title: 'Crear artículo en borrador',
     description:
-      'Crea entries/{slug} y su cuerpo en estado draft. Falla si el slug ya existe. Nunca publica.',
+      'Crea entries/{slug} y su cuerpo en estado draft. Falla si el slug ya existe. Nunca publica. La url devuelta es la página pública y no se ve hasta publicar; no apunta al Estudio.',
     inputSchema: {
       slug,
       title: z.string().trim().min(1).max(179),
@@ -175,7 +176,8 @@ server.registerTool(
       created: article.slug,
       status: 'draft',
       updateTime: updateTimeOf(result),
-      preview: `https://devchronicle-hugo.web.app/admin/edit/${article.slug}`,
+      url: articlePublicUrl(article.slug),
+      note: draftVisibilityNote,
     });
   },
 );
@@ -248,7 +250,7 @@ server.registerTool(
     return ok({
       published: articleSlug,
       updateTime: updateTimeOf(result),
-      url: `https://devchronicle-hugo.web.app/post/${articleSlug}`,
+      url: articlePublicUrl(articleSlug),
     });
   },
 );
@@ -320,7 +322,7 @@ server.registerTool(
   {
     title: 'Crear reto en borrador',
     description:
-      'Crea un reto en estado draft. Si hay articleSlug, copia su título. Si no hay order, usa el mayor + 10.',
+      'Crea un reto en estado draft. Si hay articleSlug, copia su título. Si no hay order, usa el mayor + 10. La url devuelta es la página pública y no se ve hasta publicar; no apunta al Estudio.',
     inputSchema: {
       slug,
       title: z.string().trim().min(1).max(179),
@@ -379,7 +381,8 @@ server.registerTool(
       status: 'draft',
       order,
       updateTime: updateTimeOf(result),
-      preview: `https://devchronicle-hugo.web.app/admin/challenges/edit/${challenge.slug}`,
+      url: challengePublicUrl(challenge.slug),
+      note: draftVisibilityNote,
     });
   },
 );
@@ -464,7 +467,7 @@ server.registerTool(
     return ok({
       published: challengeSlug,
       updateTime: updateTimeOf(result),
-      url: `https://devchronicle-hugo.web.app/challenges/${challengeSlug}`,
+      url: challengePublicUrl(challengeSlug),
     });
   },
 );

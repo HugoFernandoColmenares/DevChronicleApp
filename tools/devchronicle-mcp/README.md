@@ -9,7 +9,7 @@ cd tools/devchronicle-mcp
 npm install
 ```
 
-Set these variables in your shell or secret manager (never in the repo):
+Set these variables in your shell or secret manager (never in the repo). They are read on the first Firestore call. The process still starts, and `tools/list` still works, when they are unset. A tool call then fails with the name of each missing variable and the process keeps running:
 
 ```bash
 DEVCHRONICLE_WEB_API_KEY="(the public FIREBASE_API_KEY of the site)"
@@ -54,6 +54,8 @@ Add `"DEVCHRONICLE_PROJECT_ID": "demo-devchronicle"`, `"DEVCHRONICLE_AUTH_EMULAT
 | `list_challenges` / `get_challenge`           | List metadata only (no prompt, hint, or solution).                                 |
 | `create_challenge_draft` / `update_challenge` | Create or edit a drill; `articleSlug` copies the article title.                    |
 | `publish_challenge` / `unpublish_challenge`   | Patch `status` with `expectedUpdateTime`. Does not resend the drill text.          |
+
+`create_article_draft` and `create_challenge_draft` return `url` for the public page (`/post/{slug}` or `/challenges/{slug}`). That page stays hidden until the piece is published. The response does not link to Studio: an `editors/{uid}` account cannot open `/admin`.
 
 There is no delete tool. Deletion stays in the Studio with an admin account.
 
