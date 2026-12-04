@@ -52,24 +52,24 @@ Los tokens, utilidades y clases genéricas viven solo en `src/styles.css`. Cada 
 
 Clases genéricas:
 
-| Clase                                 | Uso                                                                                                 |
-| :------------------------------------ | :-------------------------------------------------------------------------------------------------- |
-| `.page`                               | Hoja de contenido: columna con `gap`                                                                |
-| `.stack`                              | Hijos en columna                                                                                    |
-| `.cluster` / `.cluster--between`      | Hijos en fila, a veces con espacio entre extremos                                                   |
-| `.actions`                            | Grupo de botones o enlaces                                                                          |
-| `.split`                              | Dos columnas desde `62rem`: prosa ancha a la izquierda, acción o enlaces a la derecha               |
-| `.kicker`                             | Antetítulo manuscrito                                                                               |
-| `.title` / `.title--section`          | Titular de página o de bloque                                                                       |
-| `.copy`                               | Párrafo de lectura (tinta secundaria, ~1.06 rem, interlineado 1.65). Es la clase de texto de cuerpo |
-| `.muted`                              | Texto secundario sin el tamaño de `.copy`                                                           |
-| `.meta` / `.meta--caps`               | Metadatos en monoespaciada                                                                          |
-| `.link`                               | Enlace subrayado de acento                                                                          |
-| `.results`, `.empty`, `.empty-state`  | Conteos y estados vacíos                                                                            |
-| `.back`, `.mast`, `.chip`, `.rule`    | Volver, cabecera de lectura, pastilla, raya de tinta                                                |
-| `.error-state` / `.error-state__code` | 404/503 blandos                                                                                     |
+| Clase                                 | Uso                                                                                       |
+| :------------------------------------ | :---------------------------------------------------------------------------------------- |
+| `.page`                               | Hoja de contenido: columna con `gap`                                                      |
+| `.stack`                              | Hijos en columna                                                                          |
+| `.cluster` / `.cluster--between`      | Hijos en fila, a veces con espacio entre extremos                                         |
+| `.actions`                            | Grupo de botones o enlaces                                                                |
+| `.split`                              | Dos columnas desde `62rem`: prosa ancha a la izquierda, acción o enlaces a la derecha     |
+| `.kicker`                             | Antetítulo manuscrito                                                                     |
+| `.title` / `.title--section`          | Titular de página o de bloque                                                             |
+| `.copy`                               | Párrafo de lectura (tinta secundaria, ~1.06 rem, interlineado 1.65, ancho máximo de 68ch) |
+| `.muted`                              | Texto secundario sin el tamaño de `.copy`                                                 |
+| `.meta` / `.meta--caps`               | Metadatos en monoespaciada                                                                |
+| `.link`                               | Enlace subrayado de acento                                                                |
+| `.results`, `.empty`, `.empty-state`  | Conteos y estados vacíos                                                                  |
+| `.back`, `.mast`, `.chip`, `.rule`    | Volver, cabecera de lectura, pastilla, raya de tinta                                      |
+| `.error-state` / `.error-state__code` | 404/503 blandos                                                                           |
 
-En pantallas anchas (desde `62rem`) `.split` ensancha el texto y coloca el segundo hijo al frente. Se usa en la portada («Qué es este diario»), en `/articles` y en `/challenges`. No se limita el párrafo con `max-width` estrecho.
+En pantallas anchas (desde `62rem`) `.split` ensancha el texto y coloca el segundo hijo al frente. Se usa en la portada («Qué es este diario»), en `/articles` y en `/challenges`. El párrafo `.copy` se limita a 68ch para conservar una medida de lectura cómoda aunque la columna crezca.
 
 ## Patrones de composición
 

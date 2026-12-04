@@ -358,6 +358,7 @@ h3,
 /* Clases genéricas: layout, tipo y estados. Los componentes no las redefinen. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
 }
 
@@ -413,6 +414,7 @@ h3,
 }
 
 .copy {
+  max-width: 68ch;
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -540,6 +542,7 @@ h3,
 
 .container-fluid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   width: 100%;
   max-width: 75rem;
@@ -548,16 +551,18 @@ h3,
 
 .article-canvas {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   width: 100%;
+  min-width: 0;
   max-width: 70ch;
-  padding: 0 1.5rem;
+  padding: 0;
   justify-self: start;
 }
 
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
   gap: 0 2rem;
 }
 
@@ -604,6 +609,7 @@ pre:has(code)::-webkit-scrollbar-thumb {
 .markdown-body {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 1.25rem;
   padding-top: 0.75rem;
   font-size: 1.125rem;
@@ -885,7 +891,6 @@ pre:has(code)::-webkit-scrollbar-thumb {
   gap: 1rem;
   width: 100%;
   max-width: 40rem;
-  padding: 0 1.5rem;
   justify-self: center;
 }
 
@@ -1030,6 +1035,10 @@ pre:has(code)::-webkit-scrollbar-thumb {
   padding: 0 1.5rem 0.5rem;
 }
 
+.preview .article-canvas {
+  padding: 0 1.5rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1084,7 +1093,7 @@ pre:has(code)::-webkit-scrollbar-thumb {
 
 @media (min-width: 40rem) {
   .field-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
