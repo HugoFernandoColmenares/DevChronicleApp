@@ -30,6 +30,8 @@
         [search]="search()"
         searchLabel="Buscar artículos"
         searchPlaceholder="Título, etiqueta, autor…"
+        [searchSuggestions]="searchSuggestions()"
+        [searchAutocomplete]="true"
         [selects]="tagSelects()"
         (searchChange)="onSearch($event)"
         (selectChange)="onSelect($event)"

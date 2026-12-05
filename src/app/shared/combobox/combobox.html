@@ -1,0 +1,50 @@
+<span class="filter__label" [id]="uid + '-label'">{{ label() }}</span>
+
+@if (searchable()) {
+  <input
+    class="filter__control"
+    type="text"
+    [value]="query()"
+    [attr.placeholder]="placeholder()"
+    [disabled]="disabled()"
+    role="combobox"
+    autocomplete="off"
+    [attr.aria-labelledby]="uid + '-label'"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="listId"
+    [attr.aria-autocomplete]="autocomplete() ? 'list' : 'none'"
+    (input)="onQuery($event)"
+    (focus)="onFocus()"
+    (keydown)="onKeydown($event)"
+  />
+  @if (autocomplete() && open() && matches().length > 0) {
+    <ul class="suggest" role="listbox" [id]="listId">
+      @for (item of matches(); track item.value + item.label; let i = $index) {
+        <li
+          class="suggest__item"
+          role="option"
+          [attr.data-value]="item.value"
+          [class.is-active]="i === active()"
+          [attr.aria-selected]="i === active()"
+          (mousedown)="pick(item, $event)"
+        >
+          {{ item.label }}
+        </li>
+      }
+    </ul>
+  }
+} @else {
+  <select
+    class="filter__control"
+    [attr.data-filter]="filterId()"
+    [value]="value() ?? ''"
+    [disabled]="disabled()"
+    [attr.aria-labelledby]="uid + '-label'"
+    (change)="onNativeChange($event)"
+  >
+    <option value="">{{ allLabel() }}</option>
+    @for (option of options(); track option.value) {
+      <option [value]="option.value">{{ option.label }}</option>
+    }
+  </select>
+}

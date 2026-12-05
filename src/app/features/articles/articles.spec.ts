@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 
 import { ArticleMetadata } from '@core/models/article.model';
@@ -106,10 +106,14 @@ function search(root: HTMLElement, value: string): void {
   input.dispatchEvent(new Event('input'));
 }
 
-function chooseTag(root: HTMLElement, value: string): void {
-  const select = root.querySelector('select[data-filter="tag"]') as HTMLSelectElement;
-  select.value = value;
-  select.dispatchEvent(new Event('change'));
+function chooseTag(fixture: ComponentFixture<ArticlesComponent>, value: string): void {
+  const combo = fixture.nativeElement.querySelector('[data-filter="tag"]') as HTMLElement;
+  const input = combo.querySelector('input') as HTMLInputElement;
+  input.dispatchEvent(new FocusEvent('focus'));
+  fixture.detectChanges();
+  const option = combo.querySelector(`[data-value="${value}"]`) as HTMLElement;
+  option.dispatchEvent(new MouseEvent('mousedown'));
+  fixture.detectChanges();
 }
 
 describe('ArticlesComponent', () => {
@@ -207,7 +211,7 @@ describe('ArticlesComponent', () => {
     buttonWithText(fixture.nativeElement, '.pager__step', 'Siguiente').click();
     await fixture.whenStable();
 
-    chooseTag(fixture.nativeElement, 'arquitectura');
+    chooseTag(fixture, 'arquitectura');
     await fixture.whenStable();
 
     expect(titles(fixture)).toEqual([
@@ -237,17 +241,20 @@ describe('ArticlesComponent', () => {
     const fixture = TestBed.createComponent(ArticlesComponent);
     await fixture.whenStable();
 
-    const select = fixture.nativeElement.querySelector(
-      'select[data-filter="tag"]',
-    ) as HTMLSelectElement;
-    const labels = [...select.options].map((option) => option.textContent?.trim());
+    const combo = fixture.nativeElement.querySelector('[data-filter="tag"]') as HTMLElement;
+    const input = combo.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    const labels = [...combo.querySelectorAll('[role="option"]')].map((option) =>
+      option.textContent?.trim(),
+    );
     const unified = labels.filter((label) => label === 'arquitectura');
     const english = labels.filter((label) => label === 'architecture');
 
     expect(unified).toHaveLength(1);
     expect(english).toHaveLength(0);
     // «Todas las etiquetas» + 10 etiquetas normalizadas (architecture/arquitectura unidas).
-    expect(select.options).toHaveLength(11);
+    expect(labels).toHaveLength(11);
   });
 
   it('falls back to updatedAt when an entry has no publish date', async () => {

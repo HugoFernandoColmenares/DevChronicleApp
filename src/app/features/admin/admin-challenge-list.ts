@@ -7,12 +7,10 @@ import { Challenge } from '@core/models/challenge.model';
 import { difficultyLabel } from '@core/models/challenge.logic';
 import { ChallengeService } from '@core/services/challenge.service';
 import { NotificationService } from '@core/services/notification.service';
+import { CatalogSelect, CatalogSelectChange } from '@shared/catalog/filter-model';
 import { fold, paginate } from '@shared/catalog/paginate';
-import {
-  CatalogSelect,
-  CatalogSelectChange,
-  CatalogToolbarComponent,
-} from '@shared/catalog-toolbar/catalog-toolbar';
+import { uniqueSuggestions } from '@shared/catalog/suggestions';
+import { CatalogToolbarComponent } from '@shared/catalog-toolbar/catalog-toolbar';
 import { PaginatorComponent } from '@shared/paginator/paginator';
 import { StudioBarComponent } from './studio-bar';
 
@@ -33,6 +31,14 @@ export class AdminChallengeListComponent {
   readonly status = signal<string | null>(null);
   readonly page = signal(1);
 
+  readonly searchSuggestions = computed(() =>
+    uniqueSuggestions(
+      this.challenges().map((challenge) => challenge.title),
+      this.challenges().map((challenge) => challenge.language),
+      this.challenges().flatMap((challenge) => challenge.tags),
+    ),
+  );
+
   readonly selects = computed<CatalogSelect[]>(() => [
     {
       id: 'status',
@@ -43,6 +49,8 @@ export class AdminChallengeListComponent {
         { value: 'published', label: 'Publicados' },
         { value: 'draft', label: 'Borradores' },
       ],
+      searchable: true,
+      autocomplete: true,
     },
   ]);
 

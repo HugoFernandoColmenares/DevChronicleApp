@@ -56,7 +56,8 @@ async function capturePublic(browser) {
   await shot(page, 'articles-desktop.png');
 
   await page.getByLabel('Buscar artículos').fill('');
-  await page.locator('select[data-filter="tag"]').selectOption({ index: 1 });
+  await page.locator('[data-filter="tag"] input').click();
+  await page.locator('[data-filter="tag"] [role="option"]').nth(1).click();
   await shot(page, 'articles-tag-filter-desktop.png');
 
   await page.getByLabel('Buscar artículos').fill('nestjs');

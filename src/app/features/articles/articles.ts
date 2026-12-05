@@ -10,12 +10,10 @@ import { JournalService } from '@core/services/journal.service';
 import { OfflineSnapshotService } from '@core/services/offline-snapshot.service';
 import { SeoService } from '@core/services/seo.service';
 import { ArticleCardComponent } from '@shared/article-card/article-card';
+import { CatalogSelect, CatalogSelectChange } from '@shared/catalog/filter-model';
 import { fold, paginate } from '@shared/catalog/paginate';
-import {
-  CatalogSelect,
-  CatalogSelectChange,
-  CatalogToolbarComponent,
-} from '@shared/catalog-toolbar/catalog-toolbar';
+import { uniqueSuggestions } from '@shared/catalog/suggestions';
+import { CatalogToolbarComponent } from '@shared/catalog-toolbar/catalog-toolbar';
 import { OfflineNoticeComponent } from '@shared/offline-notice/offline-notice';
 import { PaginatorComponent } from '@shared/paginator/paginator';
 import { SkeletonLoaderComponent } from '@shared/skeleton-loader/skeleton-loader';
@@ -102,6 +100,14 @@ export class ArticlesComponent {
       .filter((article) => !term || this.searchText(article).includes(term));
   });
 
+  readonly searchSuggestions = computed(() =>
+    uniqueSuggestions(
+      this.articles().map((article) => article.title),
+      this.articles().map((article) => article.author),
+      this.tags(),
+    ),
+  );
+
   readonly tagSelects = computed<CatalogSelect[]>(() => [
     {
       id: 'tag',
@@ -109,6 +115,8 @@ export class ArticlesComponent {
       value: this.selectedTag(),
       allLabel: 'Todas las etiquetas',
       options: this.tags().map((tag) => ({ value: tag, label: tag })),
+      searchable: true,
+      autocomplete: true,
     },
   ]);
 

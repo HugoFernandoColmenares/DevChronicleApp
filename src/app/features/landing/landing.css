@@ -1,5 +1,4 @@
 .hero {
-  max-width: 52rem;
   padding-bottom: 0.25rem;
   animation: hero-ink 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }

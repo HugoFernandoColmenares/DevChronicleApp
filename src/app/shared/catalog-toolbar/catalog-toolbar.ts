@@ -1,25 +1,18 @@
 import { Component, input, output } from '@angular/core';
 
-export interface CatalogOption {
-  value: string;
-  label: string;
-}
+import { CatalogSelect, CatalogSelectChange } from '@shared/catalog/filter-model';
+import { ComboboxComponent } from '@shared/combobox/combobox';
+import { SearchFieldComponent } from '@shared/search-field/search-field';
 
-export interface CatalogSelect {
-  id: string;
-  label: string;
-  value: string | null;
-  allLabel: string;
-  options: readonly CatalogOption[];
-}
-
-export interface CatalogSelectChange {
-  id: string;
-  value: string | null;
-}
+export type {
+  CatalogOption,
+  CatalogSelect,
+  CatalogSelectChange,
+} from '@shared/catalog/filter-model';
 
 @Component({
   selector: 'dev-catalog-toolbar',
+  imports: [ComboboxComponent, SearchFieldComponent],
   templateUrl: './catalog-toolbar.html',
   styleUrl: './catalog-toolbar.css',
 })
@@ -27,16 +20,19 @@ export class CatalogToolbarComponent {
   readonly search = input('');
   readonly searchLabel = input('Buscar');
   readonly searchPlaceholder = input('Buscar…');
+  readonly searchEnabled = input(true);
+  readonly searchAutocomplete = input(true);
+  readonly searchSuggestions = input<readonly string[]>([]);
+  readonly searchDisabled = input(false);
   readonly selects = input<readonly CatalogSelect[]>([]);
   readonly searchChange = output<string>();
   readonly selectChange = output<CatalogSelectChange>();
 
-  onSearch(event: Event): void {
-    this.searchChange.emit((event.target as HTMLInputElement).value);
+  onSearch(value: string): void {
+    this.searchChange.emit(value);
   }
 
-  onSelect(id: string, event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-    this.selectChange.emit({ id, value: value || null });
+  onSelect(id: string, value: string | null): void {
+    this.selectChange.emit({ id, value });
   }
 }

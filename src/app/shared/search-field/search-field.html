@@ -1,0 +1,32 @@
+<span class="filter__label">{{ label() }}</span>
+<input
+  class="filter__control"
+  type="search"
+  [value]="value()"
+  [attr.placeholder]="placeholder()"
+  [disabled]="disabled()"
+  [attr.autocomplete]="autocomplete() ? 'off' : 'on'"
+  [attr.role]="autocomplete() ? 'combobox' : null"
+  [attr.aria-expanded]="autocomplete() ? open() : null"
+  [attr.aria-controls]="autocomplete() ? listId : null"
+  [attr.aria-autocomplete]="autocomplete() ? 'list' : null"
+  [attr.aria-label]="label()"
+  (input)="onInput($event)"
+  (focus)="onFocus()"
+  (keydown)="onKeydown($event)"
+/>
+@if (autocomplete() && open() && matches().length > 0) {
+  <ul class="suggest" role="listbox" [id]="listId">
+    @for (item of matches(); track item; let i = $index) {
+      <li
+        class="suggest__item"
+        role="option"
+        [class.is-active]="i === active()"
+        [attr.aria-selected]="i === active()"
+        (mousedown)="pick(item, $event)"
+      >
+        {{ item }}
+      </li>
+    }
+  </ul>
+}

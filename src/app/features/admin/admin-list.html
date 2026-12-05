@@ -17,6 +17,7 @@
         [search]="search()"
         searchLabel="Buscar entradas"
         searchPlaceholder="Título, serie, etiqueta…"
+        [searchSuggestions]="searchSuggestions()"
         [selects]="selects()"
         (searchChange)="onSearch($event)"
         (selectChange)="onSelect($event)"

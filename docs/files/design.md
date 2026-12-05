@@ -52,33 +52,35 @@ Los tokens, utilidades y clases genéricas viven solo en `src/styles.css`. Cada 
 
 Clases genéricas:
 
-| Clase                                 | Uso                                                                                       |
-| :------------------------------------ | :---------------------------------------------------------------------------------------- |
-| `.page`                               | Hoja de contenido: columna con `gap`                                                      |
-| `.stack`                              | Hijos en columna                                                                          |
-| `.cluster` / `.cluster--between`      | Hijos en fila, a veces con espacio entre extremos                                         |
-| `.actions`                            | Grupo de botones o enlaces                                                                |
-| `.split`                              | Dos columnas desde `62rem`: prosa ancha a la izquierda, acción o enlaces a la derecha     |
-| `.kicker`                             | Antetítulo manuscrito                                                                     |
-| `.title` / `.title--section`          | Titular de página o de bloque                                                             |
-| `.copy`                               | Párrafo de lectura (tinta secundaria, ~1.06 rem, interlineado 1.65, ancho máximo de 68ch) |
-| `.muted`                              | Texto secundario sin el tamaño de `.copy`                                                 |
-| `.meta` / `.meta--caps`               | Metadatos en monoespaciada                                                                |
-| `.link`                               | Enlace subrayado de acento                                                                |
-| `.results`, `.empty`, `.empty-state`  | Conteos y estados vacíos                                                                  |
-| `.back`, `.mast`, `.chip`, `.rule`    | Volver, cabecera de lectura, pastilla, raya de tinta                                      |
-| `.error-state` / `.error-state__code` | 404/503 blandos                                                                           |
+| Clase                                 | Uso                                                                                   |
+| :------------------------------------ | :------------------------------------------------------------------------------------ |
+| `.page`                               | Hoja de contenido: columna con `gap`                                                  |
+| `.stack`                              | Hijos en columna                                                                      |
+| `.cluster` / `.cluster--between`      | Hijos en fila, a veces con espacio entre extremos                                     |
+| `.actions`                            | Grupo de botones o enlaces                                                            |
+| `.split`                              | Dos columnas desde `62rem`: prosa ancha a la izquierda, acción o enlaces a la derecha |
+| `.kicker`                             | Antetítulo manuscrito                                                                 |
+| `.title` / `.title--section`          | Titular de página o de bloque                                                         |
+| `.copy`                               | Párrafo de lectura (tinta secundaria, ~1.06 rem, interlineado 1.65)                   |
+| `.filter` / `.filter__control`        | Campo de catálogo (buscador y combobox)                                               |
+| `.suggest`                            | Lista de autocompletado                                                               |
+| `.muted`                              | Texto secundario sin el tamaño de `.copy`                                             |
+| `.meta` / `.meta--caps`               | Metadatos en monoespaciada                                                            |
+| `.link`                               | Enlace subrayado de acento                                                            |
+| `.results`, `.empty`, `.empty-state`  | Conteos y estados vacíos                                                              |
+| `.back`, `.mast`, `.chip`, `.rule`    | Volver, cabecera de lectura, pastilla, raya de tinta                                  |
+| `.error-state` / `.error-state__code` | 404/503 blandos                                                                       |
 
-En pantallas anchas (desde `62rem`) `.split` ensancha el texto y coloca el segundo hijo al frente. Se usa en la portada («Qué es este diario»), en `/articles` y en `/challenges`. El párrafo `.copy` se limita a 68ch para conservar una medida de lectura cómoda aunque la columna crezca.
+En pantallas anchas (desde `62rem`) `.split` ensancha el texto y coloca el segundo hijo al frente. Se usa en la portada («Qué es este diario»), en `/articles` y en `/challenges`. `.copy` no lleva `max-width`: el ancho lo marca la columna. La medida estrecha (~70ch) queda solo en `.article-canvas`, para el lector de una entrada.
 
 ## Patrones de composición
 
 - **Shell:** escritorio → cabecera con marca y pestañas (Diario / Artículos / Desafíos, y Estudio solo para cuentas autoras) → hoja con renglones, margen rojo y perforaciones → pie sobre el escritorio. La pestaña activa se funde con la hoja.
 - **Portada (`/`):** antetítulo manuscrito, marca, línea del producto y dos acciones. Debajo, «Qué es este diario» usa `.split` + `.copy`. El blog lleva una pastilla `NSFW` junto al enlace; el aviso completo sale en un cartel al pasar el cursor, al enfocar o al pulsar. Solo se muestran los últimos apuntes: la ficha «Lo más reciente» y hasta tres más. El archivo completo está en `/articles`.
 - **Resaltador (`.marker`):** banda sobre el texto. En los títulos de ficha el color rota entre amarillo, rosa, menta y cielo, siempre el mismo para el mismo slug. El resto de la clase sigue en amarillo.
-- **Archivo (`/articles`):** misma introducción `.split` + `.copy` que la portada, con el botón de volver al frente en pantallas grandes → búsqueda de texto y lista desplegable de etiquetas → conteo → apuntes paginados (6 por página). El buscador y el paginador viven en `src/app/shared` para reutilizarlos.
+- **Archivo (`/articles`):** misma introducción `.split` + `.copy` que la portada, con el botón de volver al frente en pantallas grandes → `dev-search-field` con autocompletado y `dev-combobox` de etiquetas (buscable) → conteo → apuntes paginados (6 por página). Ambos filtros viven en `src/app/shared` y se encienden o apagan con `input()` de Angular.
 - **Lector (`/post/:slug`):** columna de ~70ch; cabecera con metadatos en monoespaciada y una raya de tinta; bloques de código color pizarra con botón de copiar.
-- **Desafíos:** misma cabecera `.split` + `.copy` que el archivo; búsqueda, listas de dificultad y lenguaje, fichas paginadas con margen rojo; el detalle repite la columna del lector.
+- **Desafíos:** misma cabecera `.split` + `.copy` que el archivo; búsqueda con autocompletado y combobox buscables de dificultad, lenguaje y etiqueta; fichas paginadas con margen rojo; el detalle repite la columna del lector.
 - **404 y 503:** número manuscrito en tinta roja, titular y dos acciones.
 - **Estudio:** mismos tokens sobre la misma hoja. Las listas de artículos y desafíos tienen búsqueda, estado y paginación. El editor es de dos columnas en escritorio y se apila en pantallas estrechas; los botones ocupan el ancho en móvil. Los diálogos de SweetAlert2 usan la paleta del sitio. El editor de desafíos está en español, igual que el de artículos.
 

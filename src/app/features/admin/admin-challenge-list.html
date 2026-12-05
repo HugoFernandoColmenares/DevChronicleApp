@@ -16,6 +16,7 @@
         [search]="search()"
         searchLabel="Buscar desafíos"
         searchPlaceholder="Título, lenguaje, tutorial…"
+        [searchSuggestions]="searchSuggestions()"
         [selects]="selects()"
         (searchChange)="onSearch($event)"
         (selectChange)="onSelect($event)"

@@ -7,12 +7,10 @@ import { ArticleMetadata } from '@core/models/article.model';
 import { ChallengeService } from '@core/services/challenge.service';
 import { JournalService } from '@core/services/journal.service';
 import { NotificationService } from '@core/services/notification.service';
+import { CatalogSelect, CatalogSelectChange } from '@shared/catalog/filter-model';
 import { fold, paginate } from '@shared/catalog/paginate';
-import {
-  CatalogSelect,
-  CatalogSelectChange,
-  CatalogToolbarComponent,
-} from '@shared/catalog-toolbar/catalog-toolbar';
+import { uniqueSuggestions } from '@shared/catalog/suggestions';
+import { CatalogToolbarComponent } from '@shared/catalog-toolbar/catalog-toolbar';
 import { PaginatorComponent } from '@shared/paginator/paginator';
 import { StudioBarComponent } from './studio-bar';
 
@@ -35,6 +33,14 @@ export class AdminListComponent {
   readonly status = signal<string | null>(null);
   readonly page = signal(1);
 
+  readonly searchSuggestions = computed(() =>
+    uniqueSuggestions(
+      this.entries().map((entry) => entry.title),
+      this.entries().map((entry) => entry.author),
+      this.entries().flatMap((entry) => entry.tags),
+    ),
+  );
+
   readonly selects = computed<CatalogSelect[]>(() => [
     {
       id: 'status',
@@ -45,6 +51,8 @@ export class AdminListComponent {
         { value: 'published', label: 'Publicadas' },
         { value: 'draft', label: 'Borradores' },
       ],
+      searchable: true,
+      autocomplete: true,
     },
   ]);
 
